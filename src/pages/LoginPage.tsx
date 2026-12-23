@@ -13,6 +13,33 @@ const getAssetUrl = (path: string) => {
   return base.endsWith('/') ? `${base}${clean}` : `${base}/${clean}`;
 };
 
+function ProviderIcon({ provider }: { provider: string }) {
+  const common = { width: 16, height: 16, viewBox: '0 0 24 24', 'aria-hidden': true as const, focusable: false as const };
+  switch (provider) {
+    case 'Google':
+      return (
+        <svg {...common}>
+          <path fill="#4285F4" d="M21.6 12.23c0-.72-.06-1.42-.18-2.09H12v3.96h5.38a4.6 4.6 0 0 1-2 3.02v2.47h3.24c1.9-1.75 2.98-4.33 2.98-7.36Z" />
+          <path fill="#34A853" d="M12 22c2.7 0 4.97-.9 6.62-2.41l-3.24-2.47c-.9.6-2.05.96-3.38.96-2.6 0-4.8-1.76-5.58-4.12H3.08v2.55A10 10 0 0 0 12 22Z" />
+          <path fill="#FBBC05" d="M6.42 13.96A6 6 0 0 1 6.1 12c0-.68.12-1.34.32-1.96V7.49H3.08A10 10 0 0 0 2 12c0 1.62.39 3.15 1.08 4.51l3.34-2.55Z" />
+          <path fill="#EA4335" d="M12 5.92c1.47 0 2.79.5 3.83 1.52l2.87-2.87C16.96 2.96 14.7 2 12 2a10 10 0 0 0-8.92 5.49l3.34 2.55C7.2 7.68 9.4 5.92 12 5.92Z" />
+        </svg>
+      );
+    case 'Apple':
+      return <svg {...common} viewBox="0 0 24 24"><path fill="currentColor" d="M16.37 12.62c.02 2.2 1.93 2.94 1.95 2.95-.02.05-.3 1.04-.99 2.06-.6.89-1.22 1.77-2.2 1.79-.96.02-1.27-.58-2.37-.58-1.1 0-1.45.56-2.35.6-.94.03-1.66-.96-2.26-1.85-1.23-1.78-2.17-5.03-.9-7.22.63-1.09 1.76-1.78 2.98-1.8.93-.02 1.8.63 2.37.63.57 0 1.63-.78 2.75-.67.47.02 1.8.19 2.65 1.43-.07.04-1.58.92-1.63 2.66ZM14.8 6.95c.5-.61.84-1.46.75-2.31-.72.03-1.6.48-2.12 1.09-.47.54-.88 1.4-.77 2.22.8.06 1.64-.4 2.14-1Z"/></svg>;
+    case 'Facebook':
+      return <svg {...common}><circle cx="12" cy="12" r="11" fill="#1877F2"/><path fill="#fff" d="M13.45 20v-7.3h2.45l.37-2.85h-2.82V8.03c0-.83.23-1.4 1.42-1.4h1.51V4.08c-.26-.04-1.16-.11-2.2-.11-2.18 0-3.67 1.33-3.67 3.77v2.1H8.05v2.85h2.46V20h2.94Z"/></svg>;
+    case 'WhatsApp':
+      return <svg {...common}><path fill="#25D366" d="M12 2a9.7 9.7 0 0 0-8.36 14.62L2.4 22l5.5-1.2A9.9 9.9 0 1 0 12 2Z"/><path fill="#fff" d="M16.98 14.62c-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.14-.42-2.17-1.34-.8-.71-1.34-1.59-1.5-1.86-.16-.27-.02-.42.12-.56.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.01-.22-.52-.45-.45-.61-.46h-.52c-.18 0-.48.07-.73.34-.25.27-.95.93-.95 2.26s.98 2.62 1.12 2.8c.14.18 1.92 2.94 4.65 4.12.65.28 1.16.45 1.56.58.65.21 1.24.18 1.7.11.52-.08 1.6-.65 1.82-1.28.23-.63.23-1.17.16-1.28-.07-.11-.25-.18-.52-.32Z"/></svg>;
+    case 'X':
+      return <svg {...common}><path fill="currentColor" d="M18.9 2H22l-6.78 7.75L23.2 22h-6.25l-4.9-7.45L5.52 22H2.4l7.25-8.29L1.8 2h6.4l4.43 6.78L18.9 2Zm-1.1 18h1.73L7.28 3.9H5.42L17.8 20Z"/></svg>;
+    case 'Instagram':
+      return <svg {...common}><defs><linearGradient id="provider-instagram-gradient" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse"><stop stopColor="#FFB347"/><stop offset=".5" stopColor="#E1306C"/><stop offset="1" stopColor="#833AB4"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="5" stroke="url(#provider-instagram-gradient)" strokeWidth="2.5"/><circle cx="12" cy="12" r="4" stroke="url(#provider-instagram-gradient)" strokeWidth="2.2"/><circle cx="17.6" cy="6.7" r="1.2" fill="#E1306C"/></svg>;
+    default:
+      return <svg {...common}><rect x="2.5" y="5" width="19" height="14" rx="2.5" stroke="currentColor" strokeWidth="1.8"/><path d="M3 9h18M7 15h4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>;
+  }
+}
+
 export function LoginPage({ onLogin, onGuest, onSocialLogin, onAdvancedLogin }: MicrotechcorpoLoginPageProps) {
   const [lang, setLang] = useState<'pl' | 'en'>('pl');
   const [identifier, setIdentifier] = useState('');
@@ -181,7 +208,10 @@ export function LoginPage({ onLogin, onGuest, onSocialLogin, onAdvancedLogin }: 
                   onClick={() => handleSocial(provider)}
                   className="rounded-lg border border-white/15 px-2.5 py-1.5 text-[11px] text-slate-200"
                 >
-                  {provider}
+                  <span className="inline-flex items-center justify-center gap-2">
+                    <ProviderIcon provider={provider} />
+                    <span>{provider}</span>
+                  </span>
                 </button>
               ))}
             </div>
