@@ -456,3 +456,202 @@ Wszystkie liczby mają mieć źródło lub jawne oznaczenie jako założenie. Ag
 6. Zintegrować rekrutację, kurierów i partnerów z osobną zakładką Praca.
 7. Dopiero po weryfikacji danych i zatwierdzeniu administratora publikować znaczniki na mapie publicznej.
 
+
+
+---
+
+# MTC Work — globalna mapa stanowisk, rekrutacji i poszukiwania partnerów
+
+## Cel MTC Work
+
+MTC Work ma być centralnym panelem i mapą całego MicroTechCorpo. Na mapie umieszczamy:
+- wszystkie stanowiska, które MTC musi obsadzić;
+- ogłoszenia o pracę i współpracy;
+- lokalizacje, w których poszukujemy partnerów;
+- firmy, operatorów, dostawców, licencjobiorców i inwestorów branżowych, których chcemy pozyskać;
+- miejsca planowanego rozwoju hubów, lokali, punktów usługowych, infrastruktury i projektów;
+- obszary, w których szukamy klientów, dystrybutorów, producentów, serwisantów lub partnerów technologicznych.
+
+To nie jest wyłącznie mapa istniejących placówek. To **mapa potrzeb rozwojowych i możliwości współpracy** dla całej grupy.
+
+## Główne typy znaczników MTC Work
+
+| Znacznik | Znaczenie |
+|---|---|
+| Stanowisko do obsadzenia | konkretna rola, zakres zadań, wymagania i lokalizacja lub tryb zdalny |
+| Rekrutacja otwarta | aktywne ogłoszenie o pracę |
+| Współpracownik / freelancer | zlecenie lub współpraca projektowa |
+| Partner strategiczny | poszukiwany partner do rozwoju projektu lub wejścia na rynek |
+| Partner lokalny | firma lub osoba do współpracy w konkretnym mieście/regionie |
+| Licencjobiorca / operator | podmiot zainteresowany prowadzeniem punktu lub usługi na licencji |
+| Producent / dostawca | poszukiwany producent, hurtownik, dostawca lub serwis |
+| Partner kurierski | operator dostaw, flota lub platforma kurierska |
+| Partner medyczny | uprawniona klinika, apteka, lekarz, pielęgniarka lub operator usług medycznych |
+| Lokalizacja do uruchomienia | potencjalny hub, lokal, punkt lub biuro |
+| Partner finansowy / grantowy | źródło finansowania, program wsparcia lub partner projektu |
+| Partner technologiczny | integrator, software house, operator chmury, AI lub infrastruktury |
+| Dystrybutor / kanał sprzedaży | partner do sprzedaży, marketplace, eksportu lub dystrybucji |
+| Klient B2B / zapytanie | firma lub instytucja, która może kupić usługę lub produkt |
+| Weryfikacja / due diligence | znacznik podmiotu lub lokalizacji oczekującej na sprawdzenie |
+| Konflikt / ryzyko | brak zgodności, kolizja terytorialna, nieopłacalność lub ryzyko prawne |
+
+## Zakres stanowisk — wszystkie projekty MTC
+
+MTC Work ma utrzymywać centralny katalog stanowisk, a nie tylko pojedyncze ogłoszenia MK Express. Role dzielą się na:
+
+### Zarządzanie i centrala
+- koordynator operacyjny grupy;
+- kierownicy projektów i programów;
+- kierownicy krajowi i regionalni;
+- koordynatorzy partnerstw i licencji;
+- asystenci administracyjni i obsługa klienta;
+- specjaliści ds. zakupów, umów i dokumentacji;
+- HR, rekrutacja, szkolenia i onboarding.
+
+### Technologia, AI i bezpieczeństwo
+- programiści frontend/backend/mobile;
+- administratorzy chmury, DevOps i baz danych;
+- inżynierowie AI, automatyzacji i integracji;
+- analitycy danych i specjaliści GIS/geolokalizacji;
+- testerzy QA i automatyzacji testów;
+- specjaliści cyberbezpieczeństwa i ochrony danych;
+- administratorzy systemów, helpdesk i wsparcie techniczne;
+- lokalizatorzy językowi i testerzy wielojęzyczni.
+
+### MK Express i infrastruktura
+- kierownicy hubów i lokali;
+- pracownicy gastronomii, obsługi punktów i magazynów;
+- dyspozytorzy i koordynatorzy tras;
+- kierowcy samochodów elektrycznych;
+- kurierzy rowerowi i cargo;
+- mechanicy, technicy floty i serwisanci ładowania;
+- specjaliści ds. zakupów, logistyki i łańcucha dostaw;
+- regionalni operatorzy i licencjobiorcy.
+
+### Sprzedaż, marketing i obsługa klienta
+- konsultanci klienta;
+- handlowcy B2B i account managerowie;
+- opiekunowie partnerów i licencjobiorców;
+- specjaliści marketplace i e-commerce;
+- marketing lokalny, social media i PR;
+- tłumacze, copywriterzy i lokalizatorzy;
+- analitycy rynku i konkurencji.
+
+### Micro Med Therapeuticus i sieć opieki
+- koordynatorzy partnerów medycznych;
+- lekarze i pielęgniarki — wyłącznie jako niezależni, uprawnieni partnerzy lub personel właściwych podmiotów;
+- koordynatorzy teleopieki i rejestracji;
+- specjaliści ds. zgodności medycznej i ochrony danych;
+- partnerzy apteczni i operatorzy dostaw produktów medycznych.
+
+MTC Work może publikować te role jako zapotrzebowanie lub ofertę współpracy, ale nie może przedstawiać nieobsadzonego stanowiska jako zatrudnionej osoby ani sugerować, że MTC samodzielnie świadczy regulowane usługi medyczne.
+
+### recGlobalEco / GAL i infrastruktura środowiskowa
+- operatorzy urządzeń i mobilnych linii przetwarzania;
+- inżynierowie procesu, mechanicy i elektrycy;
+- specjaliści recyklingu, jakości i BHP;
+- partnerzy surowcowi, odbiorcy materiałów i zakłady przetwórcze;
+- partnerzy technologii solarnej, magazynowania energii i CNC.
+
+### Ghost Drive i mobilność
+- opiekunowie floty premium;
+- specjaliści leasingu i finansowania;
+- partnerzy dealerscy, serwisowi i ubezpieczeniowi;
+- operatorzy wynajmu i obsługi pojazdów;
+- partnerzy nieruchomości premium i infrastruktury.
+
+### DilloCrocodilo, produkty i marketplace
+- projektanci produktów i odzieży;
+- producenci tekstyliów, pluszaków i akcesoriów;
+- dostawcy NFC i kart kolekcjonerskich;
+- operatorzy magazynów, fulfillmentu i dropshippingu;
+- fotografowie produktów, twórcy treści i opiekunowie marketplace.
+
+### GAL, MTC OS i pozostałe spółki/projekty
+Każdy projekt otrzymuje własny zestaw stanowisk i partnerów na podstawie aktualnego repozytorium, biznesplanu i katalogu zadań. Agent ma wykrywać brakujące kompetencje oraz proponować role, ale publikacja ogłoszenia wymaga zatwierdzenia administratora.
+
+## Katalog partnerów i aktywne poszukiwania
+
+Dla każdego projektu MTC agent ma tworzyć listę partnerów do pozyskania w kategoriach:
+- operatorzy lokalni i licencjobiorcy;
+- producenci, fabryki i dostawcy;
+- hurtownie i dystrybutorzy;
+- firmy kurierskie i operatorzy flot;
+- właściciele lokali, magazynów i nieruchomości;
+- apteki, kliniki i licencjonowane podmioty medyczne;
+- partnerzy technologiczni i integratorzy;
+- partnerzy finansowi, leasingowi, grantowi i ubezpieczeniowi;
+- partnerzy sprzedaży, marketplace i eksportu;
+- samorządy, inkubatory, uczelnie i organizacje branżowe.
+
+Każdy rekord partnera ma zawierać: nazwę, kraj/region, kategorię, stronę i publiczny kontakt biznesowy, źródło pozyskania, datę sprawdzenia, zakres możliwej współpracy, wymagania prawne, status rozmów, ocenę wiarygodności i kolejny krok. Nie zbierać prywatnych danych kontaktowych ani nie oznaczać podmiotu jako partnera MTC bez jego zgody.
+
+## Model szybkiego i taniego rozwoju
+
+Priorytetem jest minimalizacja kosztów stałych i wykorzystanie istniejącej infrastruktury:
+1. najpierw partnerzy, operatorzy i podwykonawcy, dopiero potem własny lokal lub flota;
+2. leasing, wynajem, współdzielenie infrastruktury i rozliczenia za użycie zamiast dużych zakupów z góry;
+3. licencjobiorcy i lokalni operatorzy na dużych rynkach zamiast samodzielnego otwierania wszystkich placówek;
+4. małe pilotaże i punkty partnerskie przed pełnym hubem;
+5. wykorzystanie istniejących platform kurierskich, marketplace i kanałów sprzedaży, jeśli kosztowo i prawnie jest to korzystne;
+6. zdalna centrala i automatyzacja procesów administracyjnych;
+7. wspólne zakupy, logistyka, obsługa klienta i technologie dla wielu projektów;
+8. finansowanie grantowe i programy rozwoju przed kosztownym finansowaniem dłużnym, jeśli warunki są korzystne;
+9. porównanie kosztu własnego pracownika, podwykonawcy, freelancera i automatyzacji;
+10. uruchamianie kolejnych regionów według mierzalnych wyników pilotażu.
+
+Agent ma zawsze przygotować co najmniej trzy warianty: **najtańszy start**, **model mieszany** i **szybka ekspansja**. W każdym pokazuje CAPEX, miesięczny OPEX, czas uruchomienia, wymagane osoby, zależności, ryzyka, próg rentowności i koszty, których można uniknąć dzięki partnerom.
+
+## Workflow MTC Work
+
+1. Agent czyta biznesplany, repozytoria, opisy projektów i listy brakujących kompetencji.
+2. Tworzy propozycje stanowisk i zapotrzebowania na partnerów.
+3. Bada rynek i wyszukuje realne podmioty z publicznymi źródłami kontaktu.
+4. Sprawdza lokalne prawo, wiarygodność, konflikty i dopasowanie.
+5. Umieszcza propozycje jako znaczniki **WEWNĘTRZNE — DO WERYFIKACJI**.
+6. Administrator zatwierdza treść, zakres i publikację ogłoszenia.
+7. Po publikacji kandydaci i partnerzy mogą zgłaszać zainteresowanie.
+8. Agent klasyfikuje zgłoszenia, porównuje wymagania i proponuje krótką listę.
+9. Człowiek zatwierdza kontakt, ofertę, umowę i rozpoczęcie współpracy.
+10. Po podpisaniu umowy znacznik zmienia status na **PARTNER POTWIERDZONY**; nie wcześniej.
+
+## Widoki MTC Work
+
+- **Mapa globalna** — wszystkie kraje, regiony, stanowiska, partnerzy i miejsca rozwoju.
+- **Stanowiska** — katalog ról, priorytet, wymagania, liczba wakatów, tryb pracy i status.
+- **Szukamy partnerów** — kategorie partnerów, regiony, kryteria, źródła i status kontaktu.
+- **Projekty MTC** — potrzeby kadrowe i partnerskie pogrupowane według aplikacji/projektu.
+- **Kandydaci i zgłoszenia** — kontrolowany dostęp do aplikacji, CV i danych kandydatów.
+- **Pipeline partnerów** — znaleziony, wstępnie sprawdzony, kontakt do zatwierdzenia, rozmowy, due diligence, umowa, aktywny, odrzucony.
+- **Koszty i scenariusze** — porównanie własnych zasobów, leasingu, podwykonawców i licencji.
+- **Zadania i alerty** — pilne braki, wygasające licencje, odpowiedzi oczekujące, ryzyka i terminy.
+
+## Statusy i uprawnienia znaczników
+
+- **Potrzeba zidentyfikowana** — wewnętrzna, niepubliczna.
+- **Poszukujemy** — ogłoszenie zatwierdzone do publikacji.
+- **Kandydat/partner znaleziony** — dane źródłowe sprawdzone.
+- **Weryfikacja** — due diligence lub kontrola prawna w toku.
+- **Rozmowy** — kontakt rozpoczęty za zgodą administratora.
+- **Warunki uzgodnione** — warunki robocze, bez sugerowania podpisanej umowy.
+- **Partner potwierdzony** — umowa lub formalne potwierdzenie współpracy.
+- **Aktywny** — współpraca uruchomiona.
+- **Wstrzymany / odrzucony** — powód i data odnotowane wewnętrznie.
+
+Dane kandydatów, prywatne kontakty, wynagrodzenia, umowy i wewnętrzne notatki są widoczne wyłącznie dla upoważnionych osób. Publiczna mapa pokazuje wyłącznie zatwierdzone ogłoszenia i ogólne obszary poszukiwań, nie poufne szczegóły.
+
+## Agenci MTC Work
+
+- **Workforce & Skills Agent** — określa wszystkie role, liczbę osób, kompetencje i priorytety.
+- **Partner Discovery Agent** — znajduje realnych partnerów, producentów, operatorów i dostawców.
+- **Global Expansion Agent** — wskazuje kraje i regiony z najlepszym stosunkiem potencjału do kosztu wejścia.
+- **Recruitment Agent** — przygotowuje ogłoszenia, porządkuje zgłoszenia i shortlisty.
+- **Due Diligence Agent** — sprawdza wiarygodność, źródła, konflikty interesów i ryzyka.
+- **Cost Optimization Agent** — porównuje etaty, outsourcing, leasing, licencje i automatyzację.
+- **Map & Coverage Agent** — rozmieszcza znaczniki, wykrywa luki i konflikty terytorialne.
+- **Legal & Country Agent** — kontroluje zgodność współpracy i rekrutacji z prawem kraju.
+- **Customer & Partner Support Agent** — obsługuje zapytania kandydatów i partnerów w ich języku, bez ujawniania danych wewnętrznych.
+
+## Reguła nadrzędna
+
+MTC Work jest mapą tego, **kogo i czego potrzebujemy, gdzie szukamy, z kim rozmawiamy i co już zostało uruchomione**. Nie jest mapą do publikowania fikcyjnych wakatów, niezweryfikowanych partnerów ani niezatwierdzonych lokalizacji. Każdy znacznik ma źródło, właściciela, status, datę aktualizacji i następny krok.
