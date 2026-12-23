@@ -8,7 +8,7 @@ interface MicrotechcorpoLoginPageProps {
 }
 
 const getAssetUrl = (path: string) => {
-  const clean = path.replace(/^\\/+/, '');
+  const clean = path.replace(/^\/+/, '');
   const base = import.meta.env.BASE_URL || './';
   return base.endsWith('/') ? `${base}${clean}` : `${base}/${clean}`;
 };
