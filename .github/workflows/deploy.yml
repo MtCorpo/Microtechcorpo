@@ -52,7 +52,7 @@ jobs:
               "MK-SPORT": "https://${OWNER}.github.io/Mk-ai-sport-/",
               "MK-FIT": "https://${OWNER}.github.io/Mtc-ai-sport-/",
               "WORK": "https://${OWNER}.github.io/MtcWork/",
-              "MICROTECHCORPO": "https://${OWNER}.github.io/Microtechcorpo/dist/app.html",
+              "MICROTECHCORPO": "https://${OWNER}.github.io/Microtechcorpo/",
               "DILLO": "https://${OWNER}.github.io/Dcd/"
             }
           }
