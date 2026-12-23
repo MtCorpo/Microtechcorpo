@@ -15,6 +15,7 @@ interface LoginGateViewProps {
   onSignInGoogle: () => Promise<void>;
   onEnterGuest: () => void;
   busyMsg?: string | null;
+  onBackToLoginPage?: () => void;
 }
 
 const LOGIN_ARTWORK_URL = `${import.meta.env.BASE_URL}assets/aistudio/1797870478116_9463521b.jpg`;
@@ -66,6 +67,7 @@ function mapAuthError(err: unknown, providerLabel: string): string {
 export const LoginGateView: React.FC<LoginGateViewProps> = ({
   onEnterGuest,
   busyMsg,
+  onBackToLoginPage,
 }) => {
   const [mode, setMode] = React.useState<'login' | 'register'>('login');
   const [identifier, setIdentifier] = React.useState('');
@@ -451,6 +453,17 @@ export const LoginGateView: React.FC<LoginGateViewProps> = ({
               </>
             )}
           </div>
+          {onBackToLoginPage && (
+            <div className="mt-4 text-center">
+              <button
+                type="button"
+                onClick={onBackToLoginPage}
+                className="text-[12px] font-semibold text-[#2BA6FF] hover:text-[#66C2FF] transition-colors"
+              >
+                Powrót do podstawowego panelu logowania
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </div>

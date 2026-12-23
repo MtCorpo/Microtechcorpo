@@ -3,6 +3,7 @@ import { Bot } from 'lucide-react';
 import {
   onAuthStateChanged,
   signInWithPopup,
+  signInWithEmailAndPassword,
   signOut,
   type User,
 } from 'firebase/auth';
@@ -23,6 +24,8 @@ import {
   auth,
   db,
   googleProvider,
+  facebookProvider,
+  twitterProvider,
   handleFirestoreError,
   isAdminUser,
   OperationType,
@@ -59,6 +62,7 @@ import { GalleryView, InfoView } from './components/GalleryInfoViews';
 import { AdminPortalView } from './components/AdminPortalView';
 import { MtcAiDrawer } from './components/MtcAiDrawer';
 import { LoginGateView } from './components/LoginGateView';
+import { LoginPage } from './pages/LoginPage';
 import { EntityDetailView } from './components/EntityDetailView';
 
 const VALID_ROUTES: PageRoute[] = [
@@ -85,6 +89,7 @@ export default function App() {
   const [activeEntityId, setActiveEntityId] = React.useState<string>('MMT');
   const [user, setUser] = React.useState<User | null>(null);
   const [authReady, setAuthReady] = React.useState(false);
+  const [showAdvancedLogin, setShowAdvancedLogin] = React.useState(false);
   const [enteredAsGuest, setEnteredAsGuest] = React.useState<boolean>(() => {
     try {
       return window.sessionStorage.getItem('mtc_guest') === '1';
@@ -381,6 +386,38 @@ export default function App() {
       showNotice('Zalogowano pomyślnie przez Google.');
     } catch (err) {
       showNotice(err instanceof Error ? `Błąd logowania: ${err.message}` : 'Logowanie przerwane.');
+    }
+  };
+
+  const handleEmailLogin = async (identifier: string, password: string) => {
+    const email = identifier.trim();
+    if (!email || !email.includes('@')) {
+      throw new Error('Logowanie wymaga pełnego adresu e-mail.');
+    }
+    await signInWithEmailAndPassword(auth, email, password);
+    setEnteredAsGuest(false);
+    try {
+      window.sessionStorage.removeItem('mtc_guest');
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  const handleSocialLogin = async (provider: string) => {
+    if (provider === 'Google') {
+      await signInWithPopup(auth, googleProvider);
+    } else if (provider === 'Facebook') {
+      await signInWithPopup(auth, facebookProvider);
+    } else if (provider === 'X') {
+      await signInWithPopup(auth, twitterProvider);
+    } else {
+      throw new Error(`Logowanie przez ${provider} nie jest skonfigurowane w MTC.`);
+    }
+    setEnteredAsGuest(false);
+    try {
+      window.sessionStorage.removeItem('mtc_guest');
+    } catch {
+      // ignore storage errors
     }
   };
 
@@ -831,12 +868,23 @@ export default function App() {
   }
 
   if (!user && !enteredAsGuest) {
+    if (showAdvancedLogin) {
+      return (
+        <LoginGateView
+          fleet={fleet}
+          onSignInGoogle={handleSignIn}
+          onEnterGuest={handleEnterGuest}
+          busyMsg={busyMsg}
+          onBackToLoginPage={() => setShowAdvancedLogin(false)}
+        />
+      );
+    }
     return (
-      <LoginGateView
-        fleet={fleet}
-        onSignInGoogle={handleSignIn}
-        onEnterGuest={handleEnterGuest}
-        busyMsg={busyMsg}
+      <LoginPage
+        onLogin={handleEmailLogin}
+        onGuest={handleEnterGuest}
+        onSocialLogin={handleSocialLogin}
+        onAdvancedLogin={() => setShowAdvancedLogin(true)}
       />
     );
   }
