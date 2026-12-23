@@ -162,3 +162,297 @@ Nie umieszczamy client secret, refresh tokenów ani klucza Gemini w repozytorium
 - odpowiedzi wielojęzyczne zachowują liczby, waluty i warunki;
 - awaria konektora lub brak uprawnień jest zgłaszana, a nie ukrywana;
 - wszystkie zmiany są testowane przed uznaniem ich za wdrożone.
+
+
+---
+
+# Strategia globalnej sieci MK Express, hubów, lokali i usług licencyjnych
+
+## 1. Model rozwoju — zasada nadrzędna
+
+MK Express jest warstwą logistyczno-usługową, która może działać na rynkach globalnych w zakresie dozwolonym przez lokalne prawo. Sieć należy rozwijać w dwóch równoległych modelach:
+
+1. **Własna infrastruktura MK Express** — huby, lokale śniadaniowe, punkty odbioru, flota niskoemisyjna/zeroemisyjna, rowery cargo, obsługa lokalna i własna aplikacja.
+2. **Ekspansja licencyjna i partnerska** — większe miasta i rynki o wysokich kosztach wejścia obsługiwane przez lokalnych licencjobiorców, apteki, licencjonowane punkty CBD/THC tam, gdzie jest to legalne, kliniki, operatorów medycznych i lokalnych partnerów dostaw.
+
+Własna sieć ma budować standard, jakość, technologię i logistykę. Model licencyjny ma umożliwiać szybsze wejście na duże rynki bez konieczności posiadania każdego lokalu i zatrudniania całej lokalnej załogi przez MTC.
+
+**Nie otwieramy lokalu ani nie publikujemy oferty medycznej lub CBD/THC, dopóki agent prawny nie potwierdzi dopuszczalności konkretnego modelu w danym kraju, regionie i gminie.** Legalność produktu, sprzedaży, reklamy, dostawy, teleporady, magazynowania, wieku klienta i lokalizacji należy sprawdzać oddzielnie.
+
+## 2. Polska — plan startowy 50 hubów
+
+### Założenie bazowe
+
+- 16 województw.
+- 3 huby planowane na województwo = 48 hubów.
+- 2 dodatkowe huby elastyczne/rezerwowe = 50 hubów łącznie.
+- Każdy hub koordynuje 3 lokale/punkty MK Express.
+- Docelowo: 50 hubów × 3 lokale = **150 lokali/punktów**.
+- Model lokalizacji ma obejmować miasta średniej wielkości, mniejsze miasta i gminy w zasięgu obsługi. Przedziały 60–100 tys. mieszkańców są jednym z segmentów do analizy, a nie sztywnym warunkiem otwarcia.
+- Hub nie musi leżeć w największym mieście województwa. Ma obsługiwać możliwie duży, spójny obszar bez niepotrzebnego nakładania się tras i stref dostaw.
+
+### Rozmieszczenie
+
+Trzy huby w województwie nie mogą być rozmieszczane automatycznie według równych odległości. Agent geolokalizacyjny powinien najpierw wyznaczyć klastry popytu, a następnie ocenić:
+- gęstość mieszkańców i gospodarstw domowych;
+- liczbę mieszkańców w zasięgu dojazdu;
+- czas dojazdu samochodem, rowerem i transportem publicznym;
+- gęstość lokali gastronomicznych, sklepów, aptek, placówek medycznych i konkurencji;
+- dostępność lokali, magazynów, parkingów, ładowania i dostaw;
+- natężenie ruchu, bariery terenowe, rzeki, linie kolejowe i granice administracyjne;
+- sezonowość, ruch turystyczny, kampusy, strefy przemysłowe i biurowe;
+- koszty najmu, personelu, energii, podatków, pozwoleń i adaptacji;
+- ryzyko powodzi, pożarów, upałów, przerw energetycznych i innych zdarzeń;
+- lokalne ograniczenia planistyczne, sanitarne, środowiskowe, drogowe i reklamowe.
+
+Agent powinien rekomendować lokalizację wraz z uzasadnieniem, punktacją, mapą obszaru obsługi, konkurencją, szacowanym popytem, kosztami i listą pozwoleń. Nie może uznawać punktu za zatwierdzony wyłącznie na podstawie atrakcyjnego adresu.
+
+### Reguła niekolizyjności
+
+Trzy lokale przypisane do jednego hubu mają uzupełniać się, a nie walczyć o tych samych klientów:
+- wyznaczyć strefy podstawowe i strefy nakładania;
+- mierzyć czas dostawy, a nie tylko promień w kilometrach;
+- ograniczać kanibalizację sprzedaży między lokalami;
+- przydzielać zamówienie do najkorzystniejszego punktu według dostępności, czasu, kosztu i obciążenia;
+- dopuszczać kontrolowane nakładanie stref tam, gdzie popyt jest wysoki lub występuje szczyt sezonowy;
+- pokazywać administratorowi konflikty lokalizacyjne i proponować alternatywy.
+
+## 3. Flota i mikromobilność — założenie planistyczne
+
+Do modelowania pierwszego etapu przyjąć roboczo:
+- **250 pojazdów** w planie floty;
+- około **200 pojazdów miejskich** w podstawowej obsłudze dostaw i logistyki;
+- **250 rowerów cargo** jako osobna pula mikromobilności;
+- pojazdy i rowery rozdzielone pomiędzy huby według popytu, topografii, czasu dostawy, sezonu i dostępności ładowania.
+
+Wartości są założeniami planistycznymi użytkownika, a nie potwierdzonym zamówieniem ani zatwierdzonym budżetem. Agent finansowy ma przygotować warianty zakupu, leasingu, najmu, partnerstwa flotowego i etapowania. Wymagane są kalkulacje całkowitego kosztu posiadania, ubezpieczenia, serwisu, baterii, ładowania, przestojów i wartości rezydualnej.
+
+Każdy hub powinien otrzymać przydział floty na podstawie realnej liczby zamówień. Nie należy mechanicznie dzielić pojazdów po równo pomiędzy 50 hubów.
+
+## 4. Model zatrudnienia i kurierów
+
+System ma rozdzielać trzy grupy:
+1. pracownicy własni MK Express i operatorów hubów;
+2. kurierzy współpracujący na podstawie lokalnie dopuszczalnych umów;
+3. kurierzy platform zewnętrznych i partnerów dostawczych, np. Uber Eats, Pyszne.pl lub odpowiedniki regionalne — wyłącznie po potwierdzeniu dostępności, warunków i umowy na danym rynku.
+
+### Wstępny model zatrudnienia dla Polski
+
+Dla 150 lokali należy liczyć obsadę na podstawie godzin otwarcia, liczby zmian i minimalnej obsady na zmianę. Przykład planistyczny: 2 osoby jednocześnie na zmianie, 2 zmiany dziennie, 7 dni w tygodniu oznaczają 224 roboczogodziny tygodniowo na lokal, czyli 5,6 etatu przy 40 godzinach tygodniowo. Po doliczeniu urlopów, chorobowego, szkoleń i rezerwy operacyjnej daje to około 6–7 etatów na lokal.
+
+| Obszar | Założenie planistyczne |
+|---|---:|
+| 150 lokali × 6–7 etatów | 900–1 050 etatów |
+| 50 hubów × 2–4 osoby operacyjne | 100–200 etatów |
+| Obsada pojazdów — jedna lub dwie zmiany | 250–500 stanowisk kierowców/kurierów |
+| 250 rowerów cargo — zależnie od wykorzystania | około 300–400 stanowisk kurierskich przy współczynniku 1,2–1,6 osoby na rower dziennie |
+| Centrala, dyspozytornia, serwis, HR, jakość i wsparcie | do wyliczenia po określeniu godzin i poziomu outsourcingu |
+
+Powyższe pozycje są modelem obciążenia, nie gotową deklaracją liczby etatów. Nie wolno ich sumować bez korekty, ponieważ część kurierów może obsługiwać kilka punktów, a część dostaw będzie realizowana przez partnerów zewnętrznych. Agent HR ma przygotować trzy scenariusze: własna załoga, model mieszany i maksymalny outsourcing kurierski.
+
+### Aplikacja i zakładka „Praca”
+
+- osobna zakładka **Praca / Kurierzy / Partnerzy**;
+- osobne ogłoszenia dla pracowników lokali, kierowców EV, kurierów rowerowych, dyspozytorów, techników, personelu medycznego i operatorów licencyjnych;
+- ogłoszenia mają mieć lokalizację, zakres obowiązków, rodzaj współpracy, wymagane uprawnienia, widełki wynagrodzenia jeśli zatwierdzone, język i status rekrutacji;
+- system nie może pokazywać danych prywatnych pracowników na publicznej mapie;
+- pracownik może udostępnić status dostępności tylko w czasie aktywnej zmiany i zgodnie z polityką prywatności.
+
+## 5. Model ekspansji globalnej
+
+Każdy kraj przechodzi przez ten sam proces oceny, ale otrzymuje własny model wejścia. Nie zakłada się, że struktura polska może być kopiowana bez zmian do innego państwa.
+
+### Faza A — analiza kraju
+- wielkość rynku, siła nabywcza, urbanizacja, demografia i infrastruktura;
+- dostępność lokali, dostawców, pracowników, kurierów i flot;
+- podatki, forma prawna, zatrudnienie, franczyza/licencjonowanie i ochrona konsumenta;
+- regulacje żywnościowe, sanitarne, transportowe, środowiskowe i energetyczne;
+- przepisy dotyczące telemedycyny, praktyki lekarskiej, pielęgniarskiej, recept, aptek i danych medycznych;
+- odrębna ocena CBD, konopi medycznych, THC, reklamy, importu, magazynowania, sprzedaży i dostawy;
+- ograniczenia dla zagranicznych podmiotów i wymagania lokalnego licencjobiorcy.
+
+### Faza B — wybór modelu wejścia
+- **Własny hub i lokale** — gdy rynek, koszty, prawo i dostępność personelu uzasadniają inwestycję.
+- **Licencja/operator lokalny** — gdy rynek jest duży, ale wymaga lokalnej koncesji, partnera lub kapitału.
+- **Partnerstwo z istniejącym operatorem** — gdy infrastruktura już istnieje i współpraca jest bezpieczniejsza ekonomicznie.
+- **Platforma cyfrowa bez własnego lokalu** — gdy usługi informacyjne, rezerwacyjne lub logistyczne są dozwolone, ale własna sprzedaż lub placówka nie jest dopuszczalna.
+- **Brak wejścia / obserwacja rynku** — gdy ryzyko prawne, ekonomiczne lub bezpieczeństwa jest zbyt wysokie.
+
+### Faza C — ekspansja w dużych aglomeracjach
+W metropoliach i krajach o rynku wielokrotnie większym od Polski agent ma porównywać:
+- jeden hub centralny i kilka stref satelitarnych;
+- wiele mniejszych hubów;
+- sieć licencjobiorców;
+- partnerów kurierskich i platformy dostawcze;
+- punkty apteczne i medyczne prowadzone przez lokalnie uprawnione podmioty.
+
+Założenie dwóch lub większej liczby punktów CBD/THC w dużym mieście może być rozpatrywane wyłącznie jako wariant warunkowy. Liczba punktów zależy od prawa, licencji, limitów lokalizacyjnych, popytu i zgód. W niektórych krajach dopuszczalny będzie tylko model medyczny, w innych wyłącznie CBD, a w innych żaden z tych modeli.
+
+### Faza D — wzrost etapowy
+- najpierw pilotaż w ograniczonej liczbie regionów;
+- pomiar popytu, kosztu pozyskania klienta, czasu dostawy, marży, reklamacji i retencji;
+- dopiero po osiągnięciu progów KPI uruchamianie kolejnych lokali;
+- licencjobiorca nie może otworzyć kolejnego punktu bez przejścia kontroli lokalizacji i prawa;
+- agent ma przedstawiać wariant ostrożny, bazowy i przyspieszony.
+
+## 6. Globalna platforma medyczno-pielęgniarska
+
+Platforma MMT ma być warstwą technologiczną i partnerską, a świadczenia medyczne wykonują wyłącznie uprawnieni lokalni profesjonaliści i podmioty.
+
+Zakres do oceny prawnej i wdrożenia:
+- wyszukiwanie lokalnych lekarzy, pielęgniarek, klinik, aptek i placówek;
+- teleporady i wideokonsultacje tam, gdzie są prawnie dopuszczalne;
+- rezerwacja wizyt stacjonarnych i domowych;
+- opieka pielęgniarska, wizyty kontrolne i koordynacja opieki;
+- cyfrowe przypomnienia, dokumenty i obsługa pacjenta zgodnie z lokalnym prawem;
+- dostawy produktów medycznych przez uprawnione apteki i przewoźników;
+- oddzielne procedury dla recept, produktów kontrolowanych, łańcucha chłodniczego i identyfikacji pacjenta.
+
+### Minimalna sieć partnerska
+- cel: co najmniej 2 zweryfikowanych partnerów kurierskich w każdym kraju, w którym prawo i ekonomia pozwalają na uruchomienie dostaw;
+- jeśli dwóch partnerów nie ma, rynek otrzymuje status „ograniczona gotowość”, a agent wskazuje lukę;
+- partnerzy medyczni, pielęgniarscy i apteczni są weryfikowani oddzielnie od zwykłych kurierów;
+- dostawa leków, recept i produktów kontrolowanych wymaga osobnego sprawdzenia licencji, łańcucha odpowiedzialności i warunków transportu.
+
+MTC nie może sugerować, że sama platforma jest apteką, kliniką lub świadczeniodawcą, jeśli nie posiada wymaganych zezwoleń. Odpowiedzialność kliniczna pozostaje po stronie licencjonowanego świadczeniodawcy.
+
+## 7. Geolokalizacyjny konfigurator lokali i sieci
+
+Konfigurator ma być jednym z głównych narzędzi MTC OS. Dla wybranego kraju, regionu, miasta lub gminy powinien:
+
+1. pobrać granice administracyjne, siatkę ludności, dane transportowe i warstwy ryzyka z legalnych źródeł;
+2. wykryć najlepsze obszary dla hubów i lokali MK Express;
+3. osobno ocenić lokale gastronomiczne, punkty odbioru, apteki, kliniki, punkty CBD/THC i infrastrukturę ładowania;
+4. przeprowadzić kontrolę regulacyjną dla dokładnej kategorii punktu;
+5. porównać koszty najmu, personelu, energii, logistyki i konkurencji;
+6. zaproponować strefy obsługi, trasy i rozkład floty;
+7. wykryć konflikty między punktami, nakładanie się stref, zbyt mały popyt i luki w pokryciu;
+8. przygotować raport lokalizacyjny z oceną, mapą, źródłami, datą i warunkami otwarcia;
+9. umożliwić porównanie kilku lokalizacji i zapisanie rekomendacji do zatwierdzenia przez administratora.
+
+### Model punktacji lokalizacji
+
+Punktacja 0–100 jest narzędziem porównawczym, nie automatyczną zgodą na otwarcie:
+- potencjał popytu i liczba klientów — 25%;
+- dostępność i czas obsługi — 20%;
+- koszty operacyjne i rentowność — 15%;
+- konkurencja i luka rynkowa — 10%;
+- dostępność pracowników i partnerów — 10%;
+- transport, ładowanie i infrastruktura — 10%;
+- ryzyka środowiskowe i odporność operacyjna — 5%;
+- gotowość dokumentacyjna i lokalna — 5%.
+
+**Bramka prawna jest nadrzędna wobec punktacji.** Lokalizacja z zakazem lub brakiem wymaganej licencji otrzymuje status BLOKADA, niezależnie od wyniku punktowego.
+
+## 8. System znaczników mapy i ogłoszeń
+
+Mapa MTC OS ma pokazywać różne rodzaje infrastruktury jako odrębne warstwy, z osobnymi ikonami, filtrami i statusami. Nie wolno łączyć wszystkich punktów w jeden znacznik.
+
+### Warstwy mapy
+
+| Warstwa / znacznik | Co pokazuje | Widoczność |
+|---|---|---|
+| Hub MK Express | centrum operacyjne, magazyn, dyspozytornia | publiczna lokalizacja zatwierdzona + szczegóły wewnętrzne |
+| Lokal MK Express własny | lokal śniadaniowy / punkt obsługi | publiczna |
+| Lokal MK Express licencyjny | punkt prowadzony przez licencjobiorcę | publiczna po zatwierdzeniu |
+| Punkt odbioru / pickup | odbiór zamówień | publiczna |
+| Apteka partnerska | apteka z potwierdzonym statusem | publiczna w dozwolonym zakresie |
+| Klinika / gabinet | placówka medyczna | publiczna, po weryfikacji licencji |
+| Lekarz / pielęgniarka | dostępność profesjonalisty lub usługi | tylko zakres udostępniony i zatwierdzony |
+| Punkt CBD | punkt z ofertą CBD dopuszczoną lokalnym prawem | publiczna po weryfikacji |
+| Punkt THC / medyczny | licencjonowany punkt w odpowiednim reżimie | publiczna tylko jeśli prawo i licencja pozwalają |
+| Hub logistyczny | przeładunek, sortowanie i dyspozycja | zależnie od bezpieczeństwa |
+| Stacja ładowania / eko | ładowanie EV i infrastruktura energii | publiczna, jeśli dostępna |
+| Kurier aktywny | przybliżona dostępność kuriera na zmianie | tymczasowa, tylko po zgodzie i bez ujawniania prywatnej trasy |
+| Partner kurierski | firma/platforma realizująca dostawy | publiczna |
+| Ogłoszenie pracy | stanowisko i obszar rekrutacji | publiczna |
+| Lokal w analizie | potencjalna lokalizacja, jeszcze nieotwarta | wyłącznie wewnętrzna |
+| Lokal zablokowany | konflikt prawny, lokalizacyjny lub operacyjny | wyłącznie wewnętrzna |
+
+### Oddzielenie MTC Work od mapy usług
+
+- MTC Work nie jest znacznikiem lokalu ani hubu usługowego i zostaje usunięty z warstwy punktów usługowych mapy.
+- Sam projekt MTC Work pozostaje odrębną aplikacją/obszarem rekrutacji, jeśli administrator nie zdecyduje inaczej.
+- Ogłoszenia pracy otrzymują własną warstwę mapy oraz osobną zakładkę „Praca”.
+- Nie wolno usuwać ani zmieniać innych aplikacji, kafelków lub paneli bez osobnej dyspozycji.
+
+### Interaktywne szczegóły znacznika
+
+Po kliknięciu znacznika użytkownik widzi odpowiednie dane:
+- nazwę i kategorię punktu;
+- status: planowany, w weryfikacji, zatwierdzony, otwarty, czasowo zamknięty;
+- zakres usług i godziny;
+- dostępność dostawy/odbioru;
+- informację o operatorze własnym lub licencjobiorcy;
+- link do aplikacji lub rezerwacji;
+- ograniczenia prawne i informację o zakresie usług;
+- datę ostatniej weryfikacji.
+
+Dane wewnętrzne, koszty, umowy, dokładne trasy kurierów i dane osobowe nie mogą być wyświetlane publicznie.
+
+## 9. Role i widoki aplikacji
+
+- **Mapa publiczna** — otwarte lokale, apteki i kliniki partnerskie, punkty odbioru, partnerzy dostaw i ogłoszenia publiczne.
+- **Mapa operatora** — jego punkty, strefy obsługi, dostępność floty i zlecenia.
+- **Mapa administratora MTC OS** — wszystkie warstwy, projekty, statusy prawne, koszty, konflikty i potencjalne lokalizacje.
+- **Zakładka Praca** — oferty zatrudnienia i współpracy; oddzielona od mapy usług.
+- **Zakładka Apteki i opieka** — apteki, kliniki, lekarze, pielęgniarki i dostępne usługi, filtrowane według lokalnych uprawnień.
+- **Zakładka MK Express** — lokale, dostawy, huby, flota, punkty odbioru i operatorzy.
+- **Panel licencjobiorcy** — tylko jego umowy, punkty, dokumenty, wskaźniki i zgłoszenia.
+
+## 10. Agenci odpowiedzialni za sieć
+
+- **GeoLocation & Site Selection Agent** — wyszukiwanie i ranking lokalizacji, geokodowanie, mapy, strefy i konflikty.
+- **Local Market Agent** — popyt, demografia, konkurencja, czynsze i lokalne zwyczaje zakupowe.
+- **Regulatory Gatekeeper** — prawna bramka otwarcia dla każdej kategorii punktu i każdej usługi.
+- **Hub & Fleet Planner** — przydział hubów, pojazdów, rowerów, ładowania i tras.
+- **Workforce Planner** — liczba zmian, etatów, kurierów, wymagane uprawnienia i rekrutacja.
+- **License Expansion Agent** — wybór operatorów, warunki licencji, kontrola terytoriów i rozwój miast.
+- **Medical Network Agent** — weryfikacja partnerów medycznych, pielęgniarskich, klinik i aptek.
+- **Courier Network Agent** — weryfikacja operatorów kurierskich, dostępności API, warunków dostaw i zastępczych przewoźników.
+- **Map Integrity Agent** — kontrola poprawności znaczników, duplikatów, nieaktualnych punktów, stref i uprawnień.
+- **Financial Scenario Agent** — CAPEX, OPEX, cash flow, próg rentowności, leasing, licencje i warianty wzrostu.
+
+## 11. KPI i bramki rozwoju
+
+Każdy hub, lokal i kraj ma raportować co najmniej:
+- liczbę zamówień i klientów;
+- czas przyjęcia, przygotowania i dostawy;
+- koszt dostawy i koszt obsługi zamówienia;
+- średnią wartość koszyka i marżę kontrybucyjną;
+- wykorzystanie lokalu, pojazdów i rowerów;
+- dostępność floty i odsetek awarii;
+- reklamacje, zwroty i jakość obsługi;
+- rotację pracowników i pokrycie zmian;
+- koszt pozyskania klienta i retencję;
+- zgodność prawną, ważność licencji i datę kolejnej kontroli;
+- rentowność punktu i czas zwrotu nakładów.
+
+Nie zwiększać liczby lokali wyłącznie dlatego, że istnieje wolna lokalizacja. Rozwój przyspiesza dopiero wtedy, gdy poprzedni etap spełnia zatwierdzone KPI, standard obsługi i wymogi prawne.
+
+## 12. Wymagane produkty pracy agenta
+
+Dla każdego województwa w Polsce oraz każdego kolejnego kraju agent ma przygotować:
+1. mapę rekomendowanych hubów i 3 przypisanych punktów na hub;
+2. mapę stref dostaw i obszarów niepokrytych;
+3. listę potencjalnych lokali z rankingiem i uzasadnieniem;
+4. listę konkurencji i partnerów;
+5. raport prawny według kategorii działalności;
+6. plan floty i infrastruktury ładowania;
+7. plan zatrudnienia i współpracy kurierskiej;
+8. budżet CAPEX/OPEX i scenariusze rentowności;
+9. listę ryzyk, blokad i wymaganych pozwoleń;
+10. rekomendację: uruchomić pilotaż, rozwijać licencję, korzystać z partnera albo wstrzymać wejście.
+
+Wszystkie liczby mają mieć źródło lub jawne oznaczenie jako założenie. Agent nie może przedstawiać szacunków zatrudnienia, cen najmu, popytu ani liczby licencji jako danych potwierdzonych bez źródła.
+
+## 13. Kolejność wdrożenia
+
+1. Zbudować model danych dla typów znaczników i statusów prawnych.
+2. Zbudować konfigurator lokalizacji i mapę wewnętrzną w trybie planowania — bez automatycznego publikowania punktów.
+3. Przygotować Polskę: 50 hubów planistycznych, 150 lokali/punktów, flota i strefy obsługi.
+4. Uruchomić agenta regulacyjnego i bramkę prawną przed publicznym pokazaniem punktów aptecznych, medycznych, CBD/THC.
+5. Przygotować model licencyjny dla dużych miast i krajów o większym potencjale.
+6. Zintegrować rekrutację, kurierów i partnerów z osobną zakładką Praca.
+7. Dopiero po weryfikacji danych i zatwierdzeniu administratora publikować znaczniki na mapie publicznej.
+
