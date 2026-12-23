@@ -1,0 +1,266 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: default deny all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Helper Primitives ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'rec.global2@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // --- Validation Blueprints ---
+    function isValidFleetEntity(d) {
+      return d.keys().hasAll(['id', 'name', 'tag', 'hostType', 'repo', 'url', 'compliance', 'desc', 'sector', 'status', 'updatedAt', 'updatedBy'])
+        && d.keys().hasOnly(['id', 'name', 'tag', 'hostType', 'repo', 'url', 'compliance', 'desc', 'sector', 'status', 'updatedAt', 'updatedBy'])
+        && isValidId(d.id)
+        && d.name is string && d.name.size() >= 1 && d.name.size() <= 120
+        && d.tag is string && d.tag.size() <= 64
+        && d.hostType is string && d.hostType.size() <= 64
+        && d.repo is string && d.repo.size() <= 160
+        && d.url is string && d.url.size() <= 300
+        && d.compliance is string && d.compliance.size() <= 100
+        && d.desc is string && d.desc.size() <= 1200
+        && d.sector is string && d.sector.size() <= 80
+        && d.status in ['active', 'syncing', 'maintenance']
+        && d.updatedAt is timestamp
+        && d.updatedBy is string && d.updatedBy.size() <= 128;
+    }
+
+    function isValidOffer(d) {
+      return d.keys().hasAll(['id', 'entityId', 'sector', 'title', 'summary', 'priceLabel', 'marketScope', 'status', 'featured', 'createdAt', 'updatedAt', 'authorId'])
+        && d.keys().hasOnly(['id', 'entityId', 'sector', 'title', 'summary', 'priceLabel', 'marketScope', 'status', 'featured', 'createdAt', 'updatedAt', 'authorId'])
+        && isValidId(d.id)
+        && isValidId(d.entityId)
+        && d.sector is string && d.sector.size() <= 80
+        && d.title is string && d.title.size() >= 2 && d.title.size() <= 140
+        && d.summary is string && d.summary.size() <= 1000
+        && d.priceLabel is string && d.priceLabel.size() <= 80
+        && d.marketScope is string && d.marketScope.size() <= 100
+        && d.status in ['draft', 'published', 'archived']
+        && d.featured is bool
+        && d.createdAt is timestamp
+        && d.updatedAt is timestamp
+        && d.authorId is string && d.authorId.size() <= 128;
+    }
+
+    function isValidLeasingOffer(d) {
+      return d.keys().hasAll(['id', 'entityId', 'category', 'manufacturer', 'title', 'specs', 'priceValue', 'monthlyRate', 'status', 'authorId', 'createdAt', 'updatedAt'])
+        && d.keys().hasOnly(['id', 'entityId', 'category', 'manufacturer', 'title', 'specs', 'priceValue', 'monthlyRate', 'status', 'authorId', 'createdAt', 'updatedAt'])
+        && isValidId(d.id)
+        && isValidId(d.entityId)
+        && d.category in ['ghost_luxury', 'aviation', 'mmt_clinic', 'mk_ev_courier', 'rec_mobile_factory', 'developer_fleet']
+        && d.manufacturer is string && d.manufacturer.size() >= 1 && d.manufacturer.size() <= 120
+        && d.title is string && d.title.size() >= 2 && d.title.size() <= 160
+        && d.specs is string && d.specs.size() <= 600
+        && d.priceValue is string && d.priceValue.size() <= 80
+        && d.monthlyRate is string && d.monthlyRate.size() <= 80
+        && d.status in ['pending', 'approved', 'rejected']
+        && d.authorId is string && d.authorId.size() <= 128
+        && d.createdAt is timestamp
+        && d.updatedAt is timestamp;
+    }
+
+    function isValidPartnerAgreement(d) {
+      return d.keys().hasAll(['id', 'entityId', 'agreementType', 'companyName', 'subject', 'amountLabel', 'notes', 'status', 'authorId', 'createdAt', 'updatedAt'])
+        && d.keys().hasOnly(['id', 'entityId', 'agreementType', 'companyName', 'subject', 'amountLabel', 'notes', 'status', 'authorId', 'createdAt', 'updatedAt'])
+        && isValidId(d.id)
+        && isValidId(d.entityId)
+        && d.agreementType in ['przedumowa', 'partnerstwo_producenta', 'zaliczka_inwestycyjna', 'umowa_sprzedazy']
+        && d.companyName is string && d.companyName.size() >= 1 && d.companyName.size() <= 140
+        && d.subject is string && d.subject.size() >= 2 && d.subject.size() <= 200
+        && d.amountLabel is string && d.amountLabel.size() <= 80
+        && d.notes is string && d.notes.size() <= 2000
+        && d.status in ['pending', 'approved', 'signed', 'rejected']
+        && d.authorId is string && d.authorId.size() <= 128
+        && d.createdAt is timestamp
+        && d.updatedAt is timestamp;
+    }
+
+    function isValidLicense(d) {
+      return d.keys().hasAll(['id', 'code', 'entityId', 'title', 'tier', 'marketRule', 'termsText', 'monthlyFee', 'githubPath', 'syncStatus', 'version', 'updatedAt', 'updatedBy'])
+        && d.keys().hasOnly(['id', 'code', 'entityId', 'title', 'tier', 'marketRule', 'termsText', 'monthlyFee', 'githubPath', 'syncStatus', 'version', 'updatedAt', 'updatedBy'])
+        && isValidId(d.id)
+        && d.code is string && d.code.size() <= 32
+        && isValidId(d.entityId)
+        && d.title is string && d.title.size() >= 2 && d.title.size() <= 140
+        && d.tier is string && d.tier.size() <= 40
+        && d.marketRule is string && d.marketRule.size() <= 160
+        && d.termsText is string && d.termsText.size() <= 4000
+        && d.monthlyFee is string && d.monthlyFee.size() <= 80
+        && d.githubPath is string && d.githubPath.size() <= 240
+        && d.syncStatus in ['synced', 'pending', 'local_only']
+        && d.version is string && d.version.size() <= 24
+        && d.updatedAt is timestamp
+        && d.updatedBy is string && d.updatedBy.size() <= 128;
+    }
+
+    function isValidVenueProject(d) {
+      return d.keys().hasAll(['id', 'entityId', 'title', 'city', 'country', 'areaSqm', 'budgetEur', 'floorplanRef', 'notes', 'status', 'authorId', 'createdAt', 'updatedAt'])
+        && d.keys().hasOnly(['id', 'entityId', 'title', 'city', 'country', 'areaSqm', 'budgetEur', 'floorplanRef', 'notes', 'status', 'authorId', 'createdAt', 'updatedAt'])
+        && isValidId(d.id)
+        && isValidId(d.entityId)
+        && d.title is string && d.title.size() >= 2 && d.title.size() <= 160
+        && d.city is string && d.city.size() >= 1 && d.city.size() <= 80
+        && d.country is string && d.country.size() >= 1 && d.country.size() <= 80
+        && d.areaSqm is number && d.areaSqm > 0 && d.areaSqm <= 100000
+        && d.budgetEur is number && d.budgetEur >= 0 && d.budgetEur <= 50000000
+        && d.floorplanRef is string && d.floorplanRef.size() <= 300
+        && d.notes is string && d.notes.size() <= 2000
+        && d.status in ['pending', 'approved', 'rejected', 'deployed']
+        && d.authorId is string && d.authorId.size() <= 128
+        && d.createdAt is timestamp
+        && d.updatedAt is timestamp;
+    }
+
+    function isValidAnalysis(d) {
+      return d.keys().hasAll(['id', 'entityId', 'topic', 'prompt', 'resultSummary', 'complianceNote', 'recommendation', 'authorId', 'createdAt'])
+        && d.keys().hasOnly(['id', 'entityId', 'topic', 'prompt', 'resultSummary', 'complianceNote', 'recommendation', 'authorId', 'createdAt'])
+        && isValidId(d.id)
+        && isValidId(d.entityId)
+        && d.topic is string && d.topic.size() >= 2 && d.topic.size() <= 160
+        && d.prompt is string && d.prompt.size() <= 2000
+        && d.resultSummary is string && d.resultSummary.size() <= 5000
+        && d.complianceNote is string && d.complianceNote.size() <= 1000
+        && d.recommendation is string && d.recommendation.size() <= 1500
+        && d.authorId is string && d.authorId.size() <= 128
+        && d.createdAt is timestamp;
+    }
+
+    function isValidSyncLog(d) {
+      return d.keys().hasAll(['id', 'targetType', 'targetId', 'repo', 'commitMessage', 'branch', 'status', 'authorId', 'createdAt'])
+        && d.keys().hasOnly(['id', 'targetType', 'targetId', 'repo', 'commitMessage', 'branch', 'status', 'authorId', 'createdAt'])
+        && isValidId(d.id)
+        && d.targetType in ['license', 'fleet', 'offer', 'venue', 'leasing', 'agreement', 'gallery']
+        && d.targetId is string && d.targetId.size() <= 64
+        && d.repo is string && d.repo.size() <= 160
+        && d.commitMessage is string && d.commitMessage.size() <= 240
+        && d.branch is string && d.branch.size() <= 64
+        && d.status in ['pushed', 'queued', 'exported']
+        && d.authorId is string && d.authorId.size() <= 128
+        && d.createdAt is timestamp;
+    }
+
+    function isValidGalleryItem(d) {
+      return d.keys().hasAll(['id', 'entityId', 'category', 'title', 'caption', 'imageUrl', 'authorId', 'createdAt', 'updatedAt'])
+        && d.keys().hasOnly(['id', 'entityId', 'category', 'title', 'caption', 'imageUrl', 'authorId', 'createdAt', 'updatedAt'])
+        && isValidId(d.id)
+        && isValidId(d.entityId)
+        && d.category in ['lokal', 'pojazd', 'oferta', 'produkt', 'inne']
+        && d.title is string && d.title.size() >= 1 && d.title.size() <= 140
+        && d.caption is string && d.caption.size() <= 500
+        && d.imageUrl is string && d.imageUrl.size() >= 8 && d.imageUrl.size() <= 450000
+        && (d.imageUrl.matches('^https://.*') || d.imageUrl.matches('^data:image/(jpeg|jpg|png|webp);base64,.*'))
+        && d.authorId is string && d.authorId.size() <= 128
+        && d.createdAt is timestamp
+        && d.updatedAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+    match /admins/{uid} {
+      allow get: if isSignedIn() && isValidId(uid) && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+      allow create, update, delete: if false;
+    }
+
+    match /fleet/{entityId} {
+      allow get: if isValidId(entityId);
+      allow list: if resource.data.status in ['active', 'syncing', 'maintenance'];
+      allow create: if isAdmin() && isValidId(entityId) && isValidFleetEntity(incoming()) && incoming().updatedAt == request.time && incoming().updatedBy == request.auth.uid;
+      allow update: if isAdmin() && isValidId(entityId) && isValidFleetEntity(incoming()) && incoming().id == existing().id && incoming().updatedAt == request.time && incoming().updatedBy == request.auth.uid && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'tag', 'hostType', 'repo', 'url', 'compliance', 'desc', 'sector', 'status', 'updatedAt', 'updatedBy']);
+      allow delete: if isAdmin() && isValidId(entityId);
+    }
+
+    match /offers/{offerId} {
+      allow get: if isValidId(offerId) && (resource.data.status == 'published' || isAdmin());
+      allow list: if resource.data.status == 'published' || isAdmin();
+      allow create: if isAdmin() && isValidId(offerId) && isValidOffer(incoming()) && incoming().authorId == request.auth.uid && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(offerId) && isValidOffer(incoming()) && incoming().id == existing().id && incoming().authorId == existing().authorId && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['entityId', 'sector', 'title', 'summary', 'priceLabel', 'marketScope', 'status', 'featured', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(offerId);
+    }
+
+    match /leasingOffers/{offerId} {
+      allow get: if isValidId(offerId) && (resource.data.status == 'approved' || (isSignedIn() && resource.data.authorId == request.auth.uid) || isAdmin());
+      allow list: if resource.data.status == 'approved' || (isSignedIn() && resource.data.authorId == request.auth.uid) || isAdmin();
+      allow create: if isVerified() && isValidId(offerId) && isValidLeasingOffer(incoming()) && incoming().authorId == request.auth.uid && incoming().createdAt == request.time && incoming().updatedAt == request.time && (isAdmin() || incoming().status == 'pending');
+      allow update: if isVerified() && isValidId(offerId) && isValidLeasingOffer(incoming()) && incoming().id == existing().id && incoming().authorId == existing().authorId && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time && isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['entityId', 'category', 'manufacturer', 'title', 'specs', 'priceValue', 'monthlyRate', 'status', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(offerId);
+    }
+
+    match /partnerAgreements/{agreementId} {
+      allow get: if isValidId(agreementId) && isVerified() && (resource.data.authorId == request.auth.uid || isAdmin());
+      allow list: if isVerified() && (resource.data.authorId == request.auth.uid || isAdmin());
+      allow create: if isVerified() && isValidId(agreementId) && isValidPartnerAgreement(incoming()) && incoming().authorId == request.auth.uid && incoming().createdAt == request.time && incoming().updatedAt == request.time && (isAdmin() || incoming().status == 'pending');
+      allow update: if isAdmin() && isValidId(agreementId) && isValidPartnerAgreement(incoming()) && incoming().id == existing().id && incoming().authorId == existing().authorId && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'amountLabel', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(agreementId);
+    }
+
+    match /licenses/{licenseId} {
+      allow get: if isValidId(licenseId);
+      allow list: if resource.data.syncStatus in ['synced', 'pending', 'local_only'];
+      allow create: if isAdmin() && isValidId(licenseId) && isValidLicense(incoming()) && incoming().updatedBy == request.auth.uid && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(licenseId) && isValidLicense(incoming()) && incoming().id == existing().id && incoming().updatedBy == request.auth.uid && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['code', 'entityId', 'title', 'tier', 'marketRule', 'termsText', 'monthlyFee', 'githubPath', 'syncStatus', 'version', 'updatedAt', 'updatedBy']);
+      allow delete: if isAdmin() && isValidId(licenseId);
+    }
+
+    match /venueProjects/{projectId} {
+      allow get: if isValidId(projectId) && (resource.data.status in ['approved', 'deployed'] || (isSignedIn() && resource.data.authorId == request.auth.uid) || isAdmin());
+      allow list: if resource.data.status in ['approved', 'deployed'] || (isSignedIn() && resource.data.authorId == request.auth.uid) || isAdmin();
+      allow create: if isVerified() && isValidId(projectId) && isValidVenueProject(incoming()) && incoming().authorId == request.auth.uid && incoming().createdAt == request.time && incoming().updatedAt == request.time && (isAdmin() || incoming().status == 'pending');
+      allow update: if isVerified() && isValidId(projectId) && isValidVenueProject(incoming()) && incoming().id == existing().id && incoming().authorId == existing().authorId && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time && (
+        (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['entityId', 'title', 'city', 'country', 'areaSqm', 'budgetEur', 'floorplanRef', 'notes', 'status', 'updatedAt'])) ||
+        (resource.data.authorId == request.auth.uid && resource.data.status == 'pending' && incoming().status == 'pending' && incoming().diff(existing()).affectedKeys().hasOnly(['entityId', 'title', 'city', 'country', 'areaSqm', 'budgetEur', 'floorplanRef', 'notes', 'updatedAt']))
+      );
+      allow delete: if isValidId(projectId) && (isAdmin() || (isVerified() && resource.data.authorId == request.auth.uid && resource.data.status == 'pending'));
+    }
+
+    match /analyses/{analysisId} {
+      allow get: if isValidId(analysisId) && isVerified() && (resource.data.authorId == request.auth.uid || isAdmin());
+      allow list: if isVerified() && (resource.data.authorId == request.auth.uid || isAdmin());
+      allow create: if isVerified() && isValidId(analysisId) && isValidAnalysis(incoming()) && incoming().authorId == request.auth.uid && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(analysisId) && isVerified() && (resource.data.authorId == request.auth.uid || isAdmin());
+    }
+
+    match /syncLogs/{logId} {
+      allow get: if isValidId(logId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isValidId(logId) && isValidSyncLog(incoming()) && incoming().authorId == request.auth.uid && incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    match /galleryItems/{itemId} {
+      allow get: if isValidId(itemId);
+      allow list: if resource.data.category in ['lokal', 'pojazd', 'oferta', 'produkt', 'inne'];
+      allow create: if isAdmin() && isValidId(itemId) && isValidGalleryItem(incoming()) && incoming().authorId == request.auth.uid && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(itemId) && isValidGalleryItem(incoming()) && incoming().id == existing().id && incoming().authorId == existing().authorId && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['entityId', 'category', 'title', 'caption', 'imageUrl', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(itemId);
+    }
+  }
+}

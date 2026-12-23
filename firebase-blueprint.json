@@ -1,0 +1,228 @@
+{
+  "entities": {
+    "FleetEntity": {
+      "title": "FleetEntity",
+      "description": "Podmiot w ekosystemie MTC OS (AI Studio lub repozytorium GitHub).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 120 },
+        "tag": { "type": "string", "maxLength": 64 },
+        "hostType": { "type": "string", "maxLength": 64 },
+        "repo": { "type": "string", "maxLength": 160 },
+        "url": { "type": "string", "maxLength": 300 },
+        "compliance": { "type": "string", "maxLength": 100 },
+        "desc": { "type": "string", "maxLength": 1200 },
+        "sector": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["active", "syncing", "maintenance"] },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "name", "tag", "hostType", "repo", "url", "compliance", "desc", "sector", "status", "updatedAt", "updatedBy"]
+    },
+    "Offer": {
+      "title": "Offer",
+      "description": "Oferta handlowa, partnerska, budowlana, treningowa lub rekrutacyjna w dużym Marketplace MTC.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "entityId": { "type": "string", "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sector": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "maxLength": 140 },
+        "summary": { "type": "string", "maxLength": 1000 },
+        "priceLabel": { "type": "string", "maxLength": 80 },
+        "marketScope": { "type": "string", "maxLength": 100 },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "featured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "authorId": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "entityId", "sector", "title", "summary", "priceLabel", "marketScope", "status", "featured", "createdAt", "updatedAt", "authorId"]
+    },
+    "LeasingOffer": {
+      "title": "LeasingOffer",
+      "description": "Oferta leasingu lub najmu pojazdów, helikopterów, odrzutowców lub mobilnych fabryk od producentów.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "entityId": { "type": "string", "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "enum": ["ghost_luxury", "aviation", "mmt_clinic", "mk_ev_courier", "rec_mobile_factory", "developer_fleet"] },
+        "manufacturer": { "type": "string", "maxLength": 120 },
+        "title": { "type": "string", "maxLength": 160 },
+        "specs": { "type": "string", "maxLength": 600 },
+        "priceValue": { "type": "string", "maxLength": 80 },
+        "monthlyRate": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "entityId", "category", "manufacturer", "title", "specs", "priceValue", "monthlyRate", "status", "authorId", "createdAt", "updatedAt"]
+    },
+    "PartnerAgreement": {
+      "title": "PartnerAgreement",
+      "description": "Przedumowa, wniosek partnerski, zgłoszenie producenta lub rezerwacja zaliczki inwestycyjnej.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "entityId": { "type": "string", "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "agreementType": { "type": "string", "enum": ["przedumowa", "partnerstwo_producenta", "zaliczka_inwestycyjna", "umowa_sprzedazy"] },
+        "companyName": { "type": "string", "maxLength": 140 },
+        "subject": { "type": "string", "maxLength": 200 },
+        "amountLabel": { "type": "string", "maxLength": 80 },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["pending", "approved", "signed", "rejected"] },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "entityId", "agreementType", "companyName", "subject", "amountLabel", "notes", "status", "authorId", "createdAt", "updatedAt"]
+    },
+    "LicenseRecord": {
+      "title": "LicenseRecord",
+      "description": "Licencja F1-F5 / RegTech z automatycznym mapowaniem do pliku w repozytorium GitHub.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "maxLength": 32 },
+        "entityId": { "type": "string", "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 140 },
+        "tier": { "type": "string", "maxLength": 40 },
+        "marketRule": { "type": "string", "maxLength": 160 },
+        "termsText": { "type": "string", "maxLength": 4000 },
+        "monthlyFee": { "type": "string", "maxLength": 80 },
+        "githubPath": { "type": "string", "maxLength": 240 },
+        "syncStatus": { "type": "string", "enum": ["synced", "pending", "local_only"] },
+        "version": { "type": "string", "maxLength": 24 },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "code", "entityId", "title", "tier", "marketRule", "termsText", "monthlyFee", "githubPath", "syncStatus", "version", "updatedAt", "updatedBy"]
+    },
+    "VenueProject": {
+      "title": "VenueProject",
+      "description": "Przesłany projekt gotowego lokalu (MMT, MK Express, Dillo Showroom, Rec Eco Hub).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "entityId": { "type": "string", "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 160 },
+        "city": { "type": "string", "maxLength": 80 },
+        "country": { "type": "string", "maxLength": 80 },
+        "areaSqm": { "type": "number" },
+        "budgetEur": { "type": "number" },
+        "floorplanRef": { "type": "string", "maxLength": 300 },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "deployed"] },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "entityId", "title", "city", "country", "areaSqm", "budgetEur", "floorplanRef", "notes", "status", "authorId", "createdAt", "updatedAt"]
+    },
+    "AnalysisRecord": {
+      "title": "AnalysisRecord",
+      "description": "Wynik analizy rozwiązania wykonanej przez MTC OS AI.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "entityId": { "type": "string", "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "topic": { "type": "string", "maxLength": 160 },
+        "prompt": { "type": "string", "maxLength": 2000 },
+        "resultSummary": { "type": "string", "maxLength": 5000 },
+        "complianceNote": { "type": "string", "maxLength": 1000 },
+        "recommendation": { "type": "string", "maxLength": 1500 },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "entityId", "topic", "prompt", "resultSummary", "complianceNote", "recommendation", "authorId", "createdAt"]
+    },
+    "SyncLog": {
+      "title": "SyncLog",
+      "description": "Rejestr automatycznej synchronizacji zmian licencji, ofert i floty z GitHub i MTC OS.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetType": { "type": "string", "enum": ["license", "fleet", "offer", "venue", "leasing", "agreement", "gallery"] },
+        "targetId": { "type": "string", "maxLength": 64 },
+        "repo": { "type": "string", "maxLength": 160 },
+        "commitMessage": { "type": "string", "maxLength": 240 },
+        "branch": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["pushed", "queued", "exported"] },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "targetType", "targetId", "repo", "commitMessage", "branch", "status", "authorId", "createdAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Uprawnieni administratorzy MTC OS (lookup RBAC).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "role": { "type": "string", "enum": ["super_admin", "editor"] }
+      },
+      "required": ["uid", "role"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Zdjęcie galerii konkretnego podmiotu (lokal, pojazd, oferta biznesowa) edytowalne przez dewelopera/administratora.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "entityId": { "type": "string", "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "enum": ["lokal", "pojazd", "oferta", "produkt", "inne"] },
+        "title": { "type": "string", "maxLength": 140 },
+        "caption": { "type": "string", "maxLength": 500 },
+        "imageUrl": { "type": "string", "maxLength": 450000 },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "entityId", "category", "title", "caption", "imageUrl", "authorId", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/fleet/{entityId}": {
+      "schema": { "$ref": "#/entities/FleetEntity" },
+      "description": "Centralny rejestr podmiotów ekosystemu MicroTechCorpo."
+    },
+    "/offers/{offerId}": {
+      "schema": { "$ref": "#/entities/Offer" },
+      "description": "Oferty rynkowe, budowlane, partnerskie i rekrutacyjne w jednym Marketplace."
+    },
+    "/leasingOffers/{offerId}": {
+      "schema": { "$ref": "#/entities/LeasingOffer" },
+      "description": "Oferty leasingu i najmu pojazdów, lotnictwa oraz mobilnych fabryk od producentów."
+    },
+    "/partnerAgreements/{agreementId}": {
+      "schema": { "$ref": "#/entities/PartnerAgreement" },
+      "description": "Przedumowy, umowy partnerskie, zgłoszenia producentów i zaliczki inwestycyjne."
+    },
+    "/licenses/{licenseId}": {
+      "schema": { "$ref": "#/entities/LicenseRecord" },
+      "description": "Treści licencji F1-F5 powiązane z repozytoriami GitHub."
+    },
+    "/venueProjects/{projectId}": {
+      "schema": { "$ref": "#/entities/VenueProject" },
+      "description": "Projekty gotowych lokali przesyłane przez partnerów i admina."
+    },
+    "/analyses/{analysisId}": {
+      "schema": { "$ref": "#/entities/AnalysisRecord" },
+      "description": "Prywatna historia analiz rozwiązań MTC OS użytkownika."
+    },
+    "/syncLogs/{logId}": {
+      "schema": { "$ref": "#/entities/SyncLog" },
+      "description": "Dziennik synchronizacji GitHub / MTC OS (tylko admin)."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Zaufany rejestr administratorów MTC OS."
+    },
+    "/galleryItems/{itemId}": {
+      "schema": { "$ref": "#/entities/GalleryItem" },
+      "description": "Zdjęcia lokali, pojazdów i ofert biznesowych poszczególnych podmiotów."
+    }
+  }
+}

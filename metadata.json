@@ -1,0 +1,6 @@
+{
+  "name": "MicroTechCorpo — MTC OS",
+  "description": "Globalny ekosystem B2B MicroTechCorpo, hub floty AI Studio & GitHub, portale podmiotów (MTC Work, MMT, MK Express, DilloCrocoDillo), przesyłanie projektów lokali oraz panel administratora z edycją licencji i analizą AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
