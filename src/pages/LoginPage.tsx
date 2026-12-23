@@ -46,10 +46,18 @@ export function LoginPage({ onLogin, onGuest, onSocialLogin, onAdvancedLogin }: 
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [imgFailed, setImgFailed] = useState(false);
+  const [imageSrc, setImageSrc] = useState(getAssetUrl('assets/aistudio/1798041962055_6c7a2bc4.jpg'));
   const [feedback, setFeedback] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
-  const imageUrl = getAssetUrl('assets/aistudio/1798041962055_6c7a2bc4.jpg');
+  const fallbackImageUrl = getAssetUrl('assets/aistudio/1797870478116_9463521b.jpg');
+  const handleImageError = () => {
+    if (imageSrc !== fallbackImageUrl) {
+      setImageSrc(fallbackImageUrl);
+      return;
+    }
+    setImgFailed(true);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -80,11 +88,11 @@ export function LoginPage({ onLogin, onGuest, onSocialLogin, onAdvancedLogin }: 
     >
       {!imgFailed && (
         <img
-          src={imageUrl}
+          src={imageSrc}
           alt=""
           aria-hidden="true"
           referrerPolicy="no-referrer"
-          onError={() => setImgFailed(true)}
+          onError={handleImageError}
           className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-45 blur-xl"
         />
       )}
@@ -112,10 +120,10 @@ export function LoginPage({ onLogin, onGuest, onSocialLogin, onAdvancedLogin }: 
         ) : (
           <div className="relative w-full overflow-hidden" style={{ paddingTop: '56.00%' }}>
             <img
-              src={imageUrl}
+              src={imageSrc}
               alt="MICROTECHCORPO"
               referrerPolicy="no-referrer"
-              onError={() => setImgFailed(true)}
+              onError={handleImageError}
               className="pointer-events-none absolute left-0 h-auto w-full max-w-none"
               style={{ top: '-17.46%' }}
             />
