@@ -110,7 +110,7 @@ export default function App() {
   const [aiTopic, setAiTopic] = React.useState<string>('Analiza rozwiązania MTC OS');
   const [githubStatus, setGithubStatus] = React.useState({
     configured: false,
-    owner: 'mtcjodgn',
+    owner: 'mtcorpo',
     repo: 'MicroTechCorpo',
     branch: 'main',
   });
@@ -137,7 +137,7 @@ export default function App() {
         if (data?.githubTarget) {
           setGithubStatus({
             configured: Boolean(data.githubConfigured),
-            owner: data.githubTarget.owner || 'mtcjodgn',
+            owner: data.githubTarget.owner || 'mtcorpo',
             repo: data.githubTarget.repo || 'MicroTechCorpo',
             branch: data.githubTarget.branch || 'main',
           });
@@ -159,28 +159,35 @@ export default function App() {
       const fleetSnap = await getDocs(query(collection(db, 'fleet'), limit(50)));
       if (!fleetSnap.empty) {
         setDbSeeded(true);
-        setFleet(
-          fleetSnap.docs
-            .map((d) => {
-              const data = d.data() as Record<string, unknown>;
-              const id = String(data.id || d.id);
-              const rawUrl = String(data.url || '');
-              const cleanUrl = rawUrl.includes('github.com/') ? '' : rawUrl;
-              return {
-                id,
-                name: String(data.name || ''),
-                tag: String(data.tag || ''),
-                hostType: String(data.hostType || ''),
-                repo: String(data.repo || ''),
-                url: resolveEntityHostUrl(id, cleanUrl),
-                compliance: String(data.compliance || ''),
-                desc: String(data.desc || ''),
-                sector: String(data.sector || ''),
-                status: (data.status as FleetEntity['status']) || 'active',
-              };
-            })
-            .filter((item) => item.id !== 'MTC-LOG' && item.id !== 'DEV-REG'),
-        );
+        const byId = new Map<string, FleetEntity>();
+        fleetSnap.docs.forEach((d) => {
+          const data = d.data() as Record<string, unknown>;
+          const id = String(data.id || d.id);
+          if (id === 'MTC-LOG' || id === 'DEV-REG') return;
+          const rawUrl = String(data.url || '');
+          const cleanUrl = rawUrl.includes('github.com/') ? '' : rawUrl;
+          byId.set(id, {
+            id,
+            name: String(data.name || ''),
+            tag: String(data.tag || ''),
+            hostType: String(data.hostType || ''),
+            repo: String(data.repo || ''),
+            url: resolveEntityHostUrl(id, cleanUrl),
+            compliance: String(data.compliance || ''),
+            desc: String(data.desc || ''),
+            sector: String(data.sector || ''),
+            status: (data.status as FleetEntity['status']) || 'active',
+          });
+        });
+        const merged = INITIAL_FLEET.map((seedItem) => {
+          const existing = byId.get(seedItem.id);
+          if (!existing) return seedItem;
+          return {
+            ...existing,
+            url: resolveEntityHostUrl(seedItem.id, existing.url),
+          };
+        });
+        setFleet(merged);
       }
 
       const licSnap = await getDocs(query(collection(db, 'licenses'), limit(50)));

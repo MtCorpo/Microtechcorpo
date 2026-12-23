@@ -71,7 +71,7 @@ export const PortfolioView: React.FC<PortfolioViewProps> = ({
       </div>
 
       {/* Entity Logo Tiles Grid */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
         {fleet.map((item) => {
           const selected = item.id === active?.id;
           const targetRoute = INTERNAL_PAGE_MAP[item.id];

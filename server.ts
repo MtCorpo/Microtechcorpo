@@ -34,7 +34,7 @@ app.get('/api/health', (_req, res) => {
     geminiConfigured: Boolean(process.env.GEMINI_API_KEY),
     githubConfigured: Boolean(process.env.GITHUB_TOKEN),
     githubTarget: {
-      owner: process.env.GITHUB_OWNER || 'mtcjodgn',
+      owner: process.env.GITHUB_OWNER || 'mtcorpo',
       repo: process.env.GITHUB_REPO || 'MicroTechCorpo',
       branch: process.env.GITHUB_BRANCH || 'main',
     },
@@ -109,7 +109,7 @@ app.post('/api/github/sync', async (req, res) => {
   try {
     const token = process.env.GITHUB_TOKEN;
     const {
-      owner = process.env.GITHUB_OWNER || 'mtcjodgn',
+      owner = process.env.GITHUB_OWNER || 'mtcorpo',
       repo = process.env.GITHUB_REPO || 'MicroTechCorpo',
       branch = process.env.GITHUB_BRANCH || 'main',
       filePath,

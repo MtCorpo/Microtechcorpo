@@ -44,15 +44,16 @@ jobs:
             "generatedFrom": "github-actions",
             "owner": "${OWNER}",
             "hosts": {
-              "MMT": "https://${OWNER}.github.io/Micro-Med-Therapeutics/",
-              "GHOST": "https://${OWNER}.github.io/Ghost-Drive/",
-              "MK-EXP": "https://${OWNER}.github.io/MK-Express/",
-              "MK-SPORT": "https://${OWNER}.github.io/Mka-ai-spor-v01/",
-              "MK-FIT": "https://${OWNER}.github.io/mk-fit.ai.studio/",
               "MTC-OS": "https://${OWNER}.github.io/Mtcos/",
-              "WORK": "https://${OWNER}.github.io/MTC-Work/",
-              "DILLO": "https://dillocrocodillo.ai.studio",
-              "REC": "https://rec-global-eco-hub.ai.studio"
+              "REC": "https://${OWNER}.github.io/Rge/rec-global-eco-hub/dist/",
+              "MMT": "https://${OWNER}.github.io/Mmt/",
+              "GHOST": "https://${OWNER}.github.io/Ghost-Drive-/ghost-drive-elite/dist/",
+              "MK-EXP": "https://${OWNER}.github.io/Mk-express/",
+              "MK-SPORT": "https://${OWNER}.github.io/Mk-ai-sport-/",
+              "MK-FIT": "https://${OWNER}.github.io/Mtc-ai-sport-/",
+              "WORK": "https://${OWNER}.github.io/MtcWork/",
+              "MICROTECHCORPO": "https://${OWNER}.github.io/Microtechcorpo/dist/app.html",
+              "DILLO": "https://${OWNER}.github.io/Dcd/"
             }
           }
           EOF

@@ -179,6 +179,20 @@ export const ENTITY_PROFILES: Record<string, EntityProfile> = {
     ],
     galleryHint: 'Zdjęcia zespołów, środowisk pracy, szkoleń oraz aktualnych ofert zatrudnienia.',
   },
+  MICROTECHCORPO: {
+    headline: 'Centralny portal i hub ekosystemu MicroTechCorpo — portfolio, inwestycje i flota',
+    whatWeDo: [
+      'Prezentacja wszystkich podmiotów, ofert B2B, leasingu i projektów inwestycyjnych grupy.',
+      'Bezpośrednie przekierowania do aplikacji WWW całego ekosystemu MicroTechCorpo.',
+      'Obsługa partnerów, inwestorów i administratorów w jednym spójnym panelu.',
+    ],
+    lookingFor: [
+      'Inwestorów strategicznych oraz partnerów biznesowych B2B.',
+      'Kontrahentów, producentów i dostawców technologii.',
+      'Przedstawicieli regionalnych na rynkach europejskich i globalnych.',
+    ],
+    galleryHint: 'Prezentacje grupy MicroTechCorpo, wydarzenia, dokumentacja i realizacje.',
+  },
 };
 
 export const MTC_ASSETS = {
@@ -195,32 +209,33 @@ export const MTC_ASSETS = {
 };
 
 /**
- * Repository names for automatic GitHub Pages host binding when built/deployed on GitHub.
- * REC and DILLO are intentionally excluded and always keep their ai.studio URLs.
+ * Exact GitHub Pages host paths (including /dist/ subpaths where applicable).
+ * All 10 MicroTechCorpo ecosystem apps are now hosted on mtcorpo.github.io.
  */
 export const GITHUB_PAGES_REPOS: Record<string, string> = {
-  MMT: 'Micro-Med-Therapeutics',
-  GHOST: 'Ghost-Drive',
-  'MK-EXP': 'MK-Express',
-  'MK-SPORT': 'Mka-ai-spor-v01',
-  'MK-FIT': 'mk-fit.ai.studio',
-  'MTC-OS': 'Mtcos',
-  WORK: 'MTC-Work',
-};
-
-const AI_STUDIO_LOCKED_URLS: Record<string, string> = {
-  DILLO: 'https://dillocrocodillo.ai.studio',
-  REC: 'https://rec-global-eco-hub.ai.studio',
+  'MTC-OS': 'Mtcos/',
+  REC: 'Rge/rec-global-eco-hub/dist/',
+  MMT: 'Mmt/',
+  GHOST: 'Ghost-Drive-/ghost-drive-elite/dist/',
+  'MK-EXP': 'Mk-express/',
+  'MK-SPORT': 'Mk-ai-sport-/',
+  'MK-FIT': 'Mtc-ai-sport-/',
+  WORK: 'MtcWork/',
+  MICROTECHCORPO: 'Microtechcorpo/dist/app.html',
+  DILLO: 'Dcd/',
 };
 
 const CONFIRMED_LIVE_URLS: Record<string, string> = {
-  MMT: 'https://mtcjodgn.github.io/Micro-Med-Therapeutics/',
-  GHOST: 'https://mtcjodgn.github.io/Ghost-Drive/',
-  'MK-EXP': 'https://mtcjodgn.github.io/MK-Express/',
-  'MK-SPORT': 'https://mtcjodgn.github.io/Mka-ai-spor-v01/',
-  'MK-FIT': 'https://mtcjodgn.github.io/mk-fit.ai.studio/',
-  'MTC-OS': 'https://mtcjodgn.github.io/Mtcos/',
-  WORK: 'https://mtcjodgn.github.io/MTC-Work/',
+  'MTC-OS': 'https://mtcorpo.github.io/Mtcos/',
+  REC: 'https://mtcorpo.github.io/Rge/rec-global-eco-hub/dist/',
+  MMT: 'https://mtcorpo.github.io/Mmt/',
+  GHOST: 'https://mtcorpo.github.io/Ghost-Drive-/ghost-drive-elite/dist/',
+  'MK-EXP': 'https://mtcorpo.github.io/Mk-express/',
+  'MK-SPORT': 'https://mtcorpo.github.io/Mk-ai-sport-/',
+  'MK-FIT': 'https://mtcorpo.github.io/Mtc-ai-sport-/',
+  WORK: 'https://mtcorpo.github.io/MtcWork/',
+  MICROTECHCORPO: 'https://mtcorpo.github.io/Microtechcorpo/dist/app.html',
+  DILLO: 'https://mtcorpo.github.io/Dcd/',
 };
 
 function detectGithubPagesOwner(): string | null {
@@ -234,34 +249,56 @@ function detectGithubPagesOwner(): string | null {
       return host.slice(0, -'.github.io'.length);
     }
     if (host === 'microtechcorpo.pl' || host.endsWith('.microtechcorpo.pl')) {
-      return envOwner ? envOwner.toLowerCase() : 'mtcjodgn';
+      return envOwner ? envOwner.toLowerCase() : 'mtcorpo';
     }
   }
   return null;
 }
 
 export function resolveEntityHostUrl(entityId: string, fallbackUrl = ''): string {
-  // Always keep DilloCrocoDillo and Rec Global Eco on their AI Studio hosts
-  if (AI_STUDIO_LOCKED_URLS[entityId]) {
-    return AI_STUDIO_LOCKED_URLS[entityId];
-  }
   const owner = detectGithubPagesOwner();
-  const repo = GITHUB_PAGES_REPOS[entityId];
-  if (owner && repo) {
-    return `https://${owner}.github.io/${repo}/`;
+  const repoPath = GITHUB_PAGES_REPOS[entityId];
+  if (owner && repoPath) {
+    return `https://${owner}.github.io/${repoPath}`;
   }
-  if (fallbackUrl) return fallbackUrl;
-  return CONFIRMED_LIVE_URLS[entityId] || '';
+  if (CONFIRMED_LIVE_URLS[entityId]) {
+    return CONFIRMED_LIVE_URLS[entityId];
+  }
+  return fallbackUrl;
 }
 
 const RAW_INITIAL_FLEET: FleetEntity[] = [
+  {
+    id: 'MTC-OS',
+    name: 'MTC OS',
+    tag: 'GitHub Pages',
+    hostType: 'GitHub Pages',
+    repo: 'Mtcos',
+    url: 'https://mtcorpo.github.io/Mtcos/',
+    compliance: 'Nadzór Prawno-Podatkowy',
+    sector: 'Nadzór, Księgi & Inwestycje',
+    status: 'active',
+    desc: 'System nadzoru i regulacji prawnych, podatkowych i strategicznych weryfikujących działania podmiotów. Tworzenie umów partnerskich, przedumów, wniosków, rozliczeń księgowych całego systemu oraz ofert deweloperskich i inwestycyjnych.',
+  },
+  {
+    id: 'REC',
+    name: 'Rec Global Eco',
+    tag: 'GitHub Pages',
+    hostType: 'GitHub Pages',
+    repo: 'Rge/rec-global-eco-hub/dist',
+    url: 'https://mtcorpo.github.io/Rge/rec-global-eco-hub/dist/',
+    compliance: 'Eco / Prefab / Mobilne Fabryki',
+    sector: 'Recykling & Budownictwo',
+    status: 'active',
+    desc: 'Autonomiczny system recyklingu i przetwórstwa odpadów budowlanych, tekstylnych oraz papierowych prosto u klienta. Własny marketplace z produktami i akcesoriami montażowo-budowlanymi oraz wynajem mobilnych fabryk produkcyjno-przetwórczych.',
+  },
   {
     id: 'MMT',
     name: 'Micro Med Therapeutics',
     tag: 'GitHub Pages',
     hostType: 'GitHub Pages',
-    repo: 'Micro-Med-Therapeutics',
-    url: 'https://mtcJODGN.github.io/Micro-Med-Therapeutics/',
+    repo: 'Mmt',
+    url: 'https://mtcorpo.github.io/Mmt/',
     compliance: 'Zero-Data e-Rx',
     sector: 'Telemedycyna & Apteki Konopne',
     status: 'active',
@@ -269,35 +306,23 @@ const RAW_INITIAL_FLEET: FleetEntity[] = [
   },
   {
     id: 'GHOST',
-    name: 'Ghost Drive VIP',
+    name: 'Ghost Drive',
     tag: 'GitHub Pages',
     hostType: 'GitHub Pages',
-    repo: 'Ghost-Drive',
-    url: 'https://mtcjodgn.github.io/Ghost-Drive/',
+    repo: 'Ghost-Drive-/ghost-drive-elite/dist',
+    url: 'https://mtcorpo.github.io/Ghost-Drive-/ghost-drive-elite/dist/',
     compliance: 'OEM Leasing Direct',
     sector: 'Przewóz VIP, 1M+ & Lotnictwo',
     status: 'active',
     desc: 'Ekskluzywny przewóz osób globalnie. Pośrednictwo leasingowe pojazdów luksusowych w cenach od 1 mln wzwyż, helikopterów i odrzutowców oraz cross-sell dla projektów deweloperskich.',
   },
   {
-    id: 'DILLO',
-    name: 'DilloCrocoDillo',
-    tag: 'AI Studio Host',
-    hostType: 'AI Studio',
-    repo: 'Dillocrocodillo',
-    url: 'https://dillocrocodillo.ai.studio',
-    compliance: 'NFC / Zero-Data',
-    sector: 'Społeczność, Edukacja & NFC',
-    status: 'active',
-    desc: 'Cyfrowa platforma społecznościowo-edukacyjno-informacyjna: ochrona przyrody, herpetologia, partnerstwa zoo, eco streetwear NFC i baza wiedzy dla społeczności.',
-  },
-  {
     id: 'MK-EXP',
     name: 'MK Express',
     tag: 'GitHub Pages',
     hostType: 'GitHub Pages',
-    repo: 'MK-Express',
-    url: 'https://mtcjodgn.github.io/MK-Express/',
+    repo: 'Mk-express',
+    url: 'https://mtcorpo.github.io/Mk-express/',
     compliance: '192 Rynki Fallback',
     sector: 'Lokale Śniadaniowe & EV',
     status: 'active',
@@ -308,8 +333,8 @@ const RAW_INITIAL_FLEET: FleetEntity[] = [
     name: 'MK AI Sport',
     tag: 'GitHub Pages',
     hostType: 'GitHub Pages',
-    repo: 'Mka-ai-spor-v01',
-    url: 'https://mtcjodgn.github.io/Mka-ai-spor-v01/',
+    repo: 'Mk-ai-sport-',
+    url: 'https://mtcorpo.github.io/Mk-ai-sport-/',
     compliance: '192 Kraje / AI Dietetyk',
     sector: 'Sport, Diety AI & Marketplace',
     status: 'active',
@@ -317,51 +342,51 @@ const RAW_INITIAL_FLEET: FleetEntity[] = [
   },
   {
     id: 'MK-FIT',
-    name: 'MK AI Fit',
+    name: 'MTC AI Sport',
     tag: 'GitHub Pages',
     hostType: 'GitHub Pages',
-    repo: 'mk-fit.ai.studio',
-    url: 'https://mtcjodgn.github.io/mk-fit.ai.studio/',
+    repo: 'Mtc-ai-sport-',
+    url: 'https://mtcorpo.github.io/Mtc-ai-sport-/',
     compliance: 'Zielona Strefa',
     sector: 'Trening, Zdrowienie & Dostawy',
     status: 'active',
     desc: 'Globalna platforma treningowa i marketplace w 192 krajach: kontrola zdrowienia, kontrola żywienia i ekspresowa obsługa żywieniowa przez MK Express (dostawy wody, protein i żywności treningowej podczas treningów).',
   },
   {
-    id: 'REC',
-    name: 'Rec Global Eco',
-    tag: 'AI Studio Host',
-    hostType: 'AI Studio',
-    repo: 'ai-studio/rec-global-eco-hub',
-    url: 'https://rec-global-eco-hub.ai.studio',
-    compliance: 'Eco / Prefab / Mobilne Fabryki',
-    sector: 'Recykling & Budownictwo',
-    status: 'active',
-    desc: 'Autonomiczny system recyklingu i przetwórstwa odpadów budowlanych, tekstylnych oraz papierowych prosto u klienta. Własny marketplace z produktami i akcesoriami montażowo-budowlanymi oraz wynajem mobilnych fabryk produkcyjno-przetwórczych.',
-  },
-  {
-    id: 'MTC-OS',
-    name: 'MTC OS Hub',
-    tag: 'GitHub Pages',
-    hostType: 'GitHub Pages',
-    repo: 'Mtcos',
-    url: 'https://mtcjodgn.github.io/Mtcos/',
-    compliance: 'Nadzór Prawno-Podatkowy',
-    sector: 'Nadzór, Księgi & Inwestycje',
-    status: 'active',
-    desc: 'System nadzoru i regulacji prawnych, podatkowych i strategicznych weryfikujących działania podmiotów. Tworzenie umów partnerskich, przedumów, wniosków, rozliczeń księgowych całego systemu oraz ofert deweloperskich i inwestycyjnych.',
-  },
-  {
     id: 'WORK',
     name: 'MTC Work',
     tag: 'GitHub Pages',
     hostType: 'GitHub Pages',
-    repo: 'MTC-Work',
-    url: 'https://mtcjodgn.github.io/MTC-Work/',
+    repo: 'MtcWork',
+    url: 'https://mtcorpo.github.io/MtcWork/',
     compliance: 'BLIK Only',
     sector: 'Praca & Rekrutacja',
     status: 'active',
     desc: 'Rynek pracy, oferty transgraniczne i obsługa kadrowa dla całej sieci MicroTechCorpo z zachowaniem prostych zasad rozliczeń.',
+  },
+  {
+    id: 'MICROTECHCORPO',
+    name: 'MicroTechCorpo',
+    tag: 'GitHub Pages',
+    hostType: 'GitHub Pages',
+    repo: 'Microtechcorpo/dist/app.html',
+    url: 'https://mtcorpo.github.io/Microtechcorpo/dist/app.html',
+    compliance: 'Hub Główny',
+    sector: 'Portfolio & Ekosystem WWW',
+    status: 'active',
+    desc: 'Główna aplikacja portfelowa MicroTechCorpo — centralny punkt dostępu do podmiotów, ofert B2B, leasingu i dokumentacji całej grupy.',
+  },
+  {
+    id: 'DILLO',
+    name: 'DilloCrocoDillo',
+    tag: 'GitHub Pages',
+    hostType: 'GitHub Pages',
+    repo: 'Dcd',
+    url: 'https://mtcorpo.github.io/Dcd/',
+    compliance: 'NFC / Zero-Data',
+    sector: 'Społeczność, Edukacja & NFC',
+    status: 'active',
+    desc: 'Cyfrowa platforma społecznościowo-edukacyjno-informacyjna: ochrona przyrody, herpetologia, partnerstwa zoo, eco streetwear NFC i baza wiedzy dla społeczności.',
   },
 ];
 
@@ -590,7 +615,7 @@ export const INITIAL_LICENSES: LicenseRecord[] = [
     title: 'Licencja F3 — Apteka Konopna, Lounge & Strefa S2',
     tier: 'Tier F3',
     marketRule: 'Weryfikacja lokalna + sklepik CBD/THC + dostęp NFC Lounge.',
-    termsText: 'Rozszerza F1 o gotowy lokal apteki konopnej / sklepiku CBD/THC ze strefą S2 i kontrolą dostępu NFC. Synchronizowana z repozytorium Micro-Med-Therapeutics.',
+    termsText: 'Rozszerza F1 o gotowy lokal apteki konopnej / sklepiku CBD/THC ze strefą S2 i kontrolą dostępu NFC. Synchronizowana z repozytorium Mmt.',
     monthlyFee: '2 400 EUR / mc',
     githubPath: 'data/licenses/F3-lounge-s2.json',
     syncStatus: 'pending',

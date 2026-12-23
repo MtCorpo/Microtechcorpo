@@ -92,7 +92,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
 
         {/* All Entity Logo Tiles — Clicking logo opens EntityDetailView; button below opens the app */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 pt-2">
           {fleet.map((entity) => {
             const active = activeEntityId === entity.id;
             const internalRoute: PageRoute | undefined =

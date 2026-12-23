@@ -212,7 +212,7 @@ export const MmtMkExpressView: React.FC<{
           </div>
 
           <a
-            href="https://mtcjodgn.github.io/Micro-Med-Therapeutics/"
+            href="https://mtcorpo.github.io/Mmt/"
             target="_blank"
             rel="noopener noreferrer"
             className="w-full py-3 rounded-lg bg-[#08442C] hover:bg-[#0D593A] text-white text-center text-sm font-semibold transition-colors"
