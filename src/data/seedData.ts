@@ -221,7 +221,7 @@ export const GITHUB_PAGES_REPOS: Record<string, string> = {
   'MK-SPORT': 'Mk-ai-sport-/',
   'MK-FIT': 'Mtc-ai-sport-/',
   WORK: 'MtcWork/',
-  MICROTECHCORPO: 'Microtechcorpo/dist/app.html',
+  MICROTECHCORPO: 'Microtechcorpo/',
   DILLO: 'Dcd/',
 };
 
@@ -234,7 +234,7 @@ const CONFIRMED_LIVE_URLS: Record<string, string> = {
   'MK-SPORT': 'https://mtcorpo.github.io/Mk-ai-sport-/',
   'MK-FIT': 'https://mtcorpo.github.io/Mtc-ai-sport-/',
   WORK: 'https://mtcorpo.github.io/MtcWork/',
-  MICROTECHCORPO: 'https://mtcorpo.github.io/Microtechcorpo/dist/app.html',
+  MICROTECHCORPO: 'https://mtcorpo.github.io/Microtechcorpo/',
   DILLO: 'https://mtcorpo.github.io/Dcd/',
 };
 
@@ -369,8 +369,8 @@ const RAW_INITIAL_FLEET: FleetEntity[] = [
     name: 'MicroTechCorpo',
     tag: 'GitHub Pages',
     hostType: 'GitHub Pages',
-    repo: 'Microtechcorpo/dist/app.html',
-    url: 'https://mtcorpo.github.io/Microtechcorpo/dist/app.html',
+    repo: 'Microtechcorpo',
+    url: 'https://mtcorpo.github.io/Microtechcorpo/',
     compliance: 'Hub Główny',
     sector: 'Portfolio & Ekosystem WWW',
     status: 'active',
