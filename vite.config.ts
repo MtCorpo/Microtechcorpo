@@ -8,6 +8,11 @@ export default defineConfig(() => {
   return {
     // Relative base ensures GitHub Pages & custom domains load bundled assets and images with zero white screens.
     base: process.env.VITE_BASE_PATH || './',
+    build: {
+      rollupOptions: {
+        input: {index: path.resolve(__dirname, 'app.html')},
+      },
+    },
     plugins: [
       react(),
       tailwindcss(),
