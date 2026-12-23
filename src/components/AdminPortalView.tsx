@@ -136,17 +136,17 @@ jobs:
 
 const REPAIR_ORDER_PROMPT = `Napraw wdrożenie GitHub Pages w tym repozytorium:
 1. Ustaw w vite.config.ts: base: process.env.VITE_BASE_PATH || './' oraz plugin kopiujący src/assets do dist/src/assets.
-2. Zamień wszystkie absolutne ścieżki do obrazków (/assets/..., /src/assets/...) na ścieżki względne (./assets/..., ./src/assets/...) albo importy ES.
+2. Zamień wszystkie absolutne ścieżki do obrazków (./assets/..., /src./assets/...) na ścieżki względne (../assets/..., ./src./assets/...) albo importy ES.
 3. Dodaj plik .github/workflows/deploy.yml (Node 22, npm install --legacy-peer-deps, VITE_BASE_PATH="./" npm run build, touch dist/.nojekyll, upload-pages-artifact + deploy-pages) i w Settings -> Pages -> Source wybierz GitHub Actions.
 4. Jeśli repozytorium ma zły tytuł (np. „Karto…” w MK-Express lub „MTC KROPELKA…” w mk-fit.ai.studio), popraw go w index.html.
-5. Uruchom npm run build i sprawdź, że dist/index.html wskazuje na ./assets/*.js (a nie /src/main.tsx) i wszystkie grafiki istnieją w dist/.`;
+5. Uruchom npm run build i sprawdź, że dist/index.html wskazuje na ../assets/*.js (a nie /src/main.tsx) i wszystkie grafiki istnieją w dist/.`;
 
 const REPO_REPAIR_TARGETS = [
   { repo: 'Micro-Med-Therapeutics', issue: 'Biała strona (/src/main.tsx)', fix: 'Dodaj deploy.yml + GitHub Actions' },
   { repo: 'MK-Express', issue: 'Biała strona (/src/main.tsx) + tytuł „Karto…”', fix: 'Dodaj deploy.yml + popraw index.html' },
   { repo: 'mk-fit.ai.studio', issue: 'Biała strona (/src/main.tsx) + tytuł „MTC KROPELKA…”', fix: 'Dodaj deploy.yml + popraw index.html' },
-  { repo: 'Mtcos', issue: 'Błąd 404 na 6 grafikach /src/assets/images/...', fix: 'base: "./" + kopiowanie src/assets do dist' },
-  { repo: 'MTC-Work', issue: 'Błąd 404 na /assets/aistudio/...jpeg', fix: 'Ścieżka względna ./assets/... + sprawdź plik' },
+  { repo: 'Mtcos', issue: 'Błąd 404 na 6 grafikach /src./assets/images/...', fix: 'base: "./" + kopiowanie src/assets do dist' },
+  { repo: 'MTC-Work', issue: 'Błąd 404 na ./assets/aistudio/...jpeg', fix: 'Ścieżka względna ../assets/... + sprawdź plik' },
 ];
 
 export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
