@@ -89,7 +89,7 @@ export default function App() {
   const [activeEntityId, setActiveEntityId] = React.useState<string>('MMT');
   const [user, setUser] = React.useState<User | null>(null);
   const [authReady, setAuthReady] = React.useState(false);
-  const [showAdvancedLogin, setShowAdvancedLogin] = React.useState(false);
+  const [showAdvancedLogin, setShowAdvancedLogin] = React.useState(true);
   const [enteredAsGuest, setEnteredAsGuest] = React.useState<boolean>(() => {
     try {
       return window.sessionStorage.getItem('mtc_guest') === '1';
